@@ -81,7 +81,7 @@ ol li{margin:4px 0}
 <script>
 {
 const PH=/*PHRASES*/[];
-const CAT={perso:"Messages perso",notes:"Petits mots",conv:"Conversation",lecons:"Leçons",libreta:"Carnet de phrases",fetes:"Fêtes"};
+const CAT={perso:"Messages perso",notes:"Petits mots",jour:"Mots du jour",conv:"Conversation",lecons:"Leçons",libreta:"Carnet de phrases",fetes:"Fêtes"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 let PUB={},DONE={},tab="perso",shown=60,running=false,recState=null,curAudio=null;

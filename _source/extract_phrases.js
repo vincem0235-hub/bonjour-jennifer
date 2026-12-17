@@ -7,8 +7,12 @@ const inj=`
 window.__PH=()=>{const out=[],seen=new Set();const add=(t,c,w)=>{t=String(t||"").trim();if(!t||seen.has(t))return;seen.add(t);out.push({h:vh(t),t,c,w:w||""})};
  add(GIFT_FR,"perso","Mensaje del regalo");add(BDAY_MSG.t,"perso","Su cumpleaños (26 de enero)");
  LETTERS.forEach((l,i)=>add(l.t,"perso","Carta "+(i+1)));
- for(let m=13;m<=25;m++)add(monthlyMsg(m).t,"perso",m<25?"El 14: "+m+" meses":"El 14 (después de 2 años)");
+ for(let m=13;m<=35;m++)add(monthlyMsg(m).t,"perso",m%12===0?"Aniversario: "+(m/12)+" años":"El 14: "+m+" meses");
  [12,24,36,48,60].forEach(m=>add(monthlyMsg(m).t,"perso","Aniversario: "+(m/12)+" año(s)"));
+ MGEN.forEach(g=>add(g[0],"perso","El 14 (a partir del mes 36)"));
+ BDAYS.forEach(b=>add(b[0],"perso","Su cumpleaños (otras versiones)"));
+ Object.values(SPECIAL).forEach(x=>add(x.t,"perso",x.ti));
+ DAILY.forEach(d=>add(d[0],"jour","Mensajito del día"));
  NOTES.forEach((st,i)=>st.forEach(n=>add(n.t,"notes","Mensajito (etapa "+(i+1)+")")));
  LS.forEach(L=>(L.conv||[]).forEach(c=>{add(c.r,"conv","Respuesta · "+L.ti);add(c.fr,"conv","Pregunta · "+L.ti)}));
  LS.forEach(L=>{L.v.forEach(v=>add(v.fr,"lecons",L.ti));L.ex.forEach(e=>{if(e.say)add(e.say,"lecons",L.ti)});(L.voc||[]).forEach(v=>add(v[0],"lecons",L.ti))});
@@ -23,5 +27,5 @@ const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,virtua
 dom.window.scrollTo=()=>{};
 const out=dom.window.__PH();
 const hs=new Set(out.map(o=>o.h));if(hs.size!==out.length)throw new Error("collision de hash");
-process.stdout.write(JSON.stringify(out));
+fs.writeSync(1,JSON.stringify(out));
 process.exit(0);

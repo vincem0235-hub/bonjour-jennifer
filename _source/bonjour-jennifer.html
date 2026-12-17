@@ -660,6 +660,32 @@ const NEW=[
  conv:[{fr:"Qui est le plus relou de nous deux ?",es:"¿Quién es el más pesado de los dos?",r:"Moi, carrément !"},{fr:"C'est ouf que je parle français, non ?",es:"Es increíble que hable francés, ¿no?",r:"C'est trop ouf ! Je suis fier de toi."},{fr:"Tu as grave faim ?",es:"¿Tienes muchísima hambre?",r:"Grave ! On mange ?"}]}
 ];
 NEW.forEach(N=>{const k=LS.findIndex(L=>L.id===N.af);LS.splice(k+1,0,N)});
+const CONV2={
+sons:[{fr:"Tu peux m'apprendre un mot difficile ?",es:"¿Me enseñas una palabra difícil?",r:"« Écureuil » ! Ça veut dire ardilla."},{fr:"Comment je prononce « grenouille » ?",es:"¿Cómo pronuncio « grenouille »?",r:"Gre-nouille. C'est une rana !"}],
+salut:[{fr:"Tu as passé une bonne journée ?",es:"¿Tuviste un buen día?",r:"Oui, très bonne ! Et toi ?"},{fr:"Tu me présentes à qui ce week-end ?",es:"¿A quién me presentas este fin de semana?",r:"À mes amis !"}],
+bise:[{fr:"Je fais la bise à tes amis aussi ?",es:"¿Saludo con beso a tus amigos también?",r:"Oui, deux bises, c'est normal."},{fr:"On dit « bonjour » au chauffeur de bus ?",es:"¿Se dice « bonjour » al chofer del bus?",r:"Oui, toujours !"}],
+nombres:[{fr:"Tu es né en quelle année ?",es:"¿En qué año naciste?",r:"Je suis né en …"},{fr:"Il est quelle heure ?",es:"¿Qué hora es?",r:"Il est huit heures."}],
+etre:[{fr:"Tu es content aujourd'hui ?",es:"¿Estás contento hoy?",r:"Oui, parce que tu es là."},{fr:"Tu as froid ? Tu veux mon pull ?",es:"¿Tienes frío? ¿Quieres mi suéter?",r:"Non merci, ça va !"}],
+genre:[{fr:"On dit « un » ou « une » baguette ?",es:"¿Se dice « un » o « une » baguette?",r:"Une baguette !"},{fr:"Tu préfères les roses ou les tulipes ?",es:"¿Prefieres las rosas o los tulipanes?",r:"Les roses. Et toi ?"}],
+cafe:[{fr:"On prend un croissant ou un pain au chocolat ?",es:"¿Pedimos un croissant o un pain au chocolat?",r:"Un pain au chocolat !"},{fr:"Tu m'invites au café ?",es:"¿Me invitas al café?",r:"Avec plaisir, mademoiselle !"}],
+repas:[{fr:"On mange quoi ce soir ?",es:"¿Qué comemos esta noche?",r:"Des galettes, comme en Bretagne !"},{fr:"Tu veux encore du fromage ?",es:"¿Quieres más queso?",r:"Toujours !"}],
+famille:[{fr:"Ta mère aime cuisiner ?",es:"¿A tu mamá le gusta cocinar?",r:"Oui, elle adore !"},{fr:"Comment on dit « suegra » en français ?",es:"¿Cómo se dice « suegra » en francés?",r:"La belle-mère !"}],
+amour:[{fr:"Tu penses à moi quand je ne suis pas là ?",es:"¿Piensas en mí cuando no estoy?",r:"Tout le temps."},{fr:"Tu m'aimes comment ? Un peu, beaucoup… ?",es:"¿Cómo me amas? ¿Un poco, mucho…?",r:"Passionnément, à la folie !"}],
+cuisine:[{fr:"Tu m'apprends une recette bretonne ?",es:"¿Me enseñas una receta bretona?",r:"Le kouign-amann ! Mais il y a beaucoup de beurre…"},{fr:"Qui fait la vaisselle ce soir ?",es:"¿Quién lava los platos esta noche?",r:"Moi, promis."}],
+fetes:[{fr:"Quelle est ta fête française préférée ?",es:"¿Cuál es tu fiesta francesa favorita?",r:"Noël, avec toi."},{fr:"On fête le quatorze juillet ensemble ?",es:"¿Celebramos el 14 de julio juntos?",r:"Oui, et c'est aussi notre 14 !"}],
+histoire:[{fr:"Tu te souviens de ce que tu portais à Boston ?",es:"¿Te acuerdas de lo que llevabas puesto en Boston?",r:"Euh… je préfère ne pas répondre !"},{fr:"Qu'est-ce que tu préfères chez moi ?",es:"¿Qué es lo que más te gusta de mí?",r:"Ton sourire. Et ton courage."}],
+er:[{fr:"Tu chantes une chanson française pour moi ?",es:"¿Me cantas una canción francesa?",r:"D'accord… mais ne te moque pas !"},{fr:"Tu travailles demain ?",es:"¿Trabajas mañana?",r:"Oui, mais je rentre tôt."}],
+aimer:[{fr:"Tu aimes danser la salsa ?",es:"¿Te gusta bailar salsa?",r:"J'adore, mais tu dois m'apprendre !"},{fr:"Qu'est-ce que tu n'aimes pas ?",es:"¿Qué es lo que no te gusta?",r:"Je n'aime pas être loin de toi."}],
+familier:[{fr:"C'est quoi, ton mot familier préféré ?",es:"¿Cuál es tu palabra familiar favorita?",r:"« Trop bien » !"},{fr:"On bouffe où ce soir ?",es:"¿Dónde comemos esta noche? (familiar)",r:"Bonne question… pizza ?"}],
+sms:[{fr:"Tu m'envoies un mdr ?",es:"¿Me mandas un mdr?",r:"Mdr ! Voilà."},{fr:"Tu préfères les messages vocaux ou écrits ?",es:"¿Prefieres los mensajes de voz o escritos?",r:"Vocaux, pour entendre ta voix."}],
+mode:[{fr:"Tu m'aides à choisir une robe ?",es:"¿Me ayudas a elegir un vestido?",r:"Celle-ci ! Elle est parfaite."},{fr:"Tu préfères quel parfum ?",es:"¿Qué perfume prefieres?",r:"Le tien."}],
+vivre:[{fr:"Tu m'accompagnes chez le médecin ?",es:"¿Me acompañas al médico?",r:"Bien sûr, je viens avec toi."},{fr:"Comment on dit « trámite » en français ?",es:"¿Cómo se dice « trámite » en francés?",r:"Une démarche administrative. Courage !"}],
+quotidien:[{fr:"Pourquoi tout est fermé le dimanche ?",es:"¿Por qué todo está cerrado el domingo?",r:"C'est le jour de repos, pour la famille."},{fr:"On prend le goûter ?",es:"¿Merendamos?",r:"Oui, un pain au chocolat !"}],
+voyage:[{fr:"Tu me montres la Bretagne ?",es:"¿Me muestras Bretaña?",r:"Oui, quand tu veux !"},{fr:"Tu préfères le train ou la voiture ?",es:"¿Prefieres el tren o el carro?",r:"Le train, c'est plus romantique."}],
+expressions:[{fr:"Tu as la flemme aujourd'hui ?",es:"¿Te da pereza hoy?",r:"Un peu… On regarde un film ?"},{fr:"C'est quoi ton expression française préférée ?",es:"¿Cuál es tu expresión francesa favorita?",r:"« Coup de foudre », évidemment."}],
+argot:[{fr:"Tu trouves ça chelou, le verlan ?",es:"¿Te parece raro el verlan?",r:"Un peu, mais c'est trop ouf !"},{fr:"Tu me dis un mot en verlan ?",es:"¿Me dices una palabra en verlan?",r:"« Meuf » : ça veut dire femme. Mais toi, tu es ma chérie !"}]};
+LS.forEach(L=>{if(CONV2[L.id])L.conv=(L.conv||[]).concat(CONV2[L.id])});
+
 
 /* Mensajitos de Vincent: cada vez más francés según su avance */
 const NOTES=[
@@ -712,6 +738,90 @@ const LETTERS=[
  es:"Mi amor,\n\nQuince lecciones. Ahora puedo escribirte casi todo en francés, y tú entiendes. Es mágico.\n\nGracias por ser valiente. Gracias por ser tú. Gracias por Boston, por el 14 de diciembre y por cada día desde entonces.\n\nTe amo muchísimo, en francés, en inglés y en español.\n\nTu Vincent"},
 {n:20,ti:"Vingt leçons",fr:true,t:"Ma reine,\n\nVingt leçons ! Tu as appris les sons, les mots, les coutumes, et même le verlan. Bientôt, c'est toi qui vas m'apprendre des choses.\n\nQuand je t'ai rencontrée, je ne savais pas que j'avais trouvé la personne de ma vie. Maintenant, je le sais. Et tu peux le lire dans ma langue.\n\nJe t'aime, aujourd'hui et pour toujours.\n\nVincent",
  es:"Mi reina,\n\n¡Veinte lecciones! Aprendiste los sonidos, las palabras, las costumbres y hasta el verlan. Pronto vas a ser tú quien me enseñe cosas.\n\nCuando te conocí, no sabía que había encontrado a la persona de mi vida. Ahora lo sé. Y puedes leerlo en mi idioma.\n\nTe amo, hoy y para siempre.\n\nVincent"}];
+
+
+/* Más mensajitos de Vincent (15 más por etapa) */
+NOTES[0].push(
+ {t:"Mi amor, cada lección es un pasito más hacia mi mundo. Merci d'être là."},
+ {t:"¡Qué orgullo! Hoy aprendiste más francés que yo español en un mes. Bisous !"},
+ {t:"Ma chérie, tu esfuerzo me enamora todavía más."},
+ {t:"Babe, ya puedes decir cosas que mi familia va a entender. Bravo !"},
+ {t:"Mi corazón, tómate un cafecito: te lo ganaste. Un café crème, peut-être ?"},
+ {t:"Hoy no hay tarea: solo un beso de mi parte. Bisou !"},
+ {t:"Ma belle, cuando dudes, acuérdate: yo creo en ti. Toujours."},
+ {t:"Lo estás haciendo increíble, mi amor. Je t'aime, je t'aime, je t'aime."},
+ {t:"Cada palabra en francés suena más bonita con tu acento. Mon cœur…"},
+ {t:"¡Otra lección lista! En Bretaña ya están practicando su « hola » para ti."},
+ {t:"No importa si te equivocas: así aprendemos todos. Courage, ma chérie !"},
+ {t:"Desde Boston hasta aquí, siempre juntos. Merci, mon amour."},
+ {t:"Mi amor, eres mi persona favorita… et mon élève préférée."},
+ {t:"Si estuviera ahí, te daría un abrazo enorme. Un gros câlin !"},
+ {t:"Una lección más, y un día más enamorado de ti. À très vite, ma belle."});
+NOTES[1].push(
+ {t:"Tu progresses tellement ! Me encanta escucharte.",es:"¡Progresas muchísimo! Me encanta escucharte."},
+ {t:"C'est incroyable : ya entiendes frases enteras.",es:"Es increíble: ya entiendes frases enteras."},
+ {t:"Je suis fou de toi. Y de tu acento.",es:"Estoy loco por ti. Y por tu acento."},
+ {t:"Une leçon de plus ! ¿Me la explicas esta noche?",es:"¡Una lección más! ¿Me la explicas esta noche?"},
+ {t:"Mon amour, tu es la plus courageuse. Nunca lo dudes.",es:"Mi amor, eres la más valiente. Nunca lo dudes."},
+ {t:"Merci pour tous tes efforts. Te prometo aprender español igual de bien.",es:"Gracias por todos tus esfuerzos. Te prometo aprender español igual de bien."},
+ {t:"Tu me rends tellement heureux. Cada día un poquito más.",es:"Me haces tan feliz. Cada día un poquito más."},
+ {t:"Bravo, mon cœur ! Mis papás van a quedar impresionados.",es:"¡Bravo, mi corazón! Mis papás van a quedar impresionados."},
+ {t:"Ce soir, dis-moi trois mots en français. Yo te digo tres en español.",es:"Esta noche, dime tres palabras en francés. Yo te digo tres en español."},
+ {t:"Je pense à toi tout le temps. Sobre todo cuando estudias.",es:"Pienso en ti todo el tiempo. Sobre todo cuando estudias."},
+ {t:"Petit à petit, l'oiseau fait son nid. Poco a poco se llega lejos.",es:"Poquito a poco, el pájaro hace su nido. Poco a poco se llega lejos."},
+ {t:"Tu es ma plus belle aventure. Desde el primer día en Boston.",es:"Eres mi aventura más bonita. Desde el primer día en Boston."},
+ {t:"Encore bravo ! Ya casi puedes pedir crêpes en Bretaña tú solita.",es:"¡Otra vez bravo! Ya casi puedes pedir crêpes en Bretaña tú solita."},
+ {t:"Je t'aime comme tu es. Con tus errores y tus risas.",es:"Te amo como eres. Con tus errores y tus risas."},
+ {t:"Tu as gagné un bisou. O dos. O mil.",es:"Te ganaste un beso. O dos. O mil."});
+NOTES[2].push(
+ {t:"Chaque mot que tu apprends, c'est un pont de plus entre nos deux mondes.",es:"Cada palabra que aprendes es un puente más entre nuestros dos mundos."},
+ {t:"Tu parles déjà mieux que certains de mes amis, je te jure !",es:"Ya hablas mejor que algunos de mis amigos, ¡te lo juro!"},
+ {t:"J'ai tellement de chance de t'avoir. Ne l'oublie jamais.",es:"Tengo tanta suerte de tenerte. Nunca lo olvides."},
+ {t:"Ce soir, on dîne en français ? Je fais les crêpes, tu fais la conversation.",es:"¿Esta noche cenamos en francés? Yo hago las crêpes, tú pones la conversación."},
+ {t:"Quand tu parles français, je tombe amoureux une deuxième fois.",es:"Cuando hablas francés, me enamoro por segunda vez."},
+ {t:"Tu as fait un pas de géant aujourd'hui. Je suis fier de toi, mon amour.",es:"Hoy diste un paso de gigante. Estoy orgulloso de ti, mi amor."},
+ {t:"Ma famille va te poser mille questions. Maintenant, tu pourras répondre !",es:"Mi familia te va a hacer mil preguntas. ¡Ahora vas a poder responder!"},
+ {t:"Avec toi, même la grammaire devient romantique.",es:"Contigo, hasta la gramática se vuelve romántica."},
+ {t:"Tu es la meilleure chose qui me soit arrivée.",es:"Eres lo mejor que me ha pasado."},
+ {t:"Bientôt, on pourra se disputer en français. J'ai hâte… enfin, presque !",es:"Pronto vamos a poder discutir en francés. Tengo ganas… bueno, ¡casi!"},
+ {t:"Je t'imagine en Bretagne, en train de commander une galette. Trop mignon.",es:"Te imagino en Bretaña, pidiendo una galette. Lindísimo."},
+ {t:"Merci de m'aimer dans toutes les langues.",es:"Gracias por amarme en todos los idiomas."},
+ {t:"Tu mérites une pause : un câlin et un chocolat chaud ?",es:"Te mereces un descanso: ¿un abrazo y un chocolate caliente?"},
+ {t:"Je t'aime un peu, beaucoup, passionnément, à la folie.",es:"Te amo un poco, mucho, apasionadamente, con locura."},
+ {t:"Encore une leçon, encore un souvenir ensemble.",es:"Otra lección, otro recuerdo juntos."});
+NOTES[3].push(
+ {t:"Tu parles ma langue, et tu parles à mon cœur.",es:"Hablas mi idioma, y le hablas a mi corazón."},
+ {t:"Je n'aurais jamais imaginé ça à Boston : toi, en train de parler français.",es:"Nunca me lo habría imaginado en Boston: tú, hablando francés."},
+ {t:"Tu es ma meilleure amie, mon amour et ma prof d'espagnol préférée.",es:"Eres mi mejor amiga, mi amor y mi profe de español favorita."},
+ {t:"On a encore tellement de choses à vivre. Et maintenant, dans deux langues.",es:"Todavía tenemos tantas cosas por vivir. Y ahora, en dos idiomas."},
+ {t:"Ton français me fait sourire tous les jours.",es:"Tu francés me hace sonreír todos los días."},
+ {t:"Merci pour ta patience, ta douceur et ta force.",es:"Gracias por tu paciencia, tu dulzura y tu fuerza."},
+ {t:"Tu as le droit d'être fière de toi. Moi, je le suis énormément.",es:"Tienes derecho a estar orgullosa de ti. Yo lo estoy muchísimo."},
+ {t:"Mon cœur bat en français, en espagnol et en anglais. Et toujours pour toi.",es:"Mi corazón late en francés, en español y en inglés. Y siempre por ti."},
+ {t:"Je t'aime pour mille raisons. Ton courage en est une.",es:"Te amo por mil razones. Tu valentía es una de ellas."},
+ {t:"Un jour, on se souviendra de cette appli en riant. Et en s'aimant toujours autant.",es:"Un día recordaremos esta app riéndonos. Y queriéndonos igual."},
+ {t:"Tu n'as plus besoin de moi pour parler français… mais j'espère que tu as encore besoin de moi pour le reste !",es:"Ya no me necesitas para hablar francés… ¡pero espero que me sigas necesitando para todo lo demás!"},
+ {t:"Il n'y a pas de mots pour dire à quel point je t'aime. Enfin si : énormément.",es:"No hay palabras para decir cuánto te amo. Bueno, sí: muchísimo."},
+ {t:"Tu es chez toi ici. Avec moi, avec ma famille, en France.",es:"Aquí estás en casa. Conmigo, con mi familia, en Francia."},
+ {t:"Tu mérites un week-end en Bretagne. On s'organise ?",es:"Te mereces un fin de semana en Bretaña. ¿Lo organizamos?"},
+ {t:"Merci d'être toi. Tout simplement.",es:"Gracias por ser tú. Así de simple."});
+
+/* Más cartas secretas (10 en total) */
+LETTERS.push(
+{n:1,ti:"Tu primera lección",fr:false,t:"Mi amor:\n\n¡Terminaste tu primera lección! Puede parecer poquito, pero para mí es enorme: es el primer paso hacia mi idioma, mi familia y mi país.\n\nNo tengas miedo de equivocarte. Yo también me equivoco en español, y tú siempre me sonríes. Ahora me toca a mí.\n\nBisous,\nVincent"},
+{n:3,ti:"Tres lecciones",fr:false,t:"Ma chérie:\n\nTres lecciones, y ya sabes saludar, presentarte y hasta contar hasta veinte. ¿Te das cuenta?\n\nCada vez que abres esta app, pienso en ti abriendo el regalo. Gracias por usarla de verdad: eso me hace muy feliz.\n\nJe t'aime,\nVincent"},
+{n:8,ti:"Ocho lecciones",fr:false,t:"Mon cœur:\n\nOcho lecciones. Ya conoces la bise, el apéro, la familia… Ya casi eres una francesa (pero una francesa con corazón ecuatoriano, que es todavía mejor).\n\nQuand je te vois apprendre, je suis tellement fier. Et tellement amoureux.\n\nGros bisous,\nVincent"},
+{n:12,ti:"Douze leçons",fr:true,t:"Mon amour,\n\nDouze leçons ! Maintenant, je peux t'écrire un peu plus en français. Lis doucement, tu vas comprendre.\n\nTu es courageuse. Apprendre une langue, c'est difficile, et toi, tu le fais avec le sourire. Je t'admire.\n\nJe t'aime,\nVincent",
+ es:"Mi amor,\n\n¡Doce lecciones! Ahora puedo escribirte un poco más en francés. Lee despacio, vas a entender.\n\nEres valiente. Aprender un idioma es difícil, y tú lo haces con una sonrisa. Te admiro.\n\nTe amo,\nVincent"},
+{n:18,ti:"Dix-huit leçons",fr:true,t:"Ma belle,\n\nDix-huit leçons. Tu connais nos fêtes, nos expressions, et même nos SMS. Bientôt, tu vas comprendre toutes les blagues de ma famille… même les plus nulles.\n\nMerci de faire tout ça pour nous. Pour moi. Je ne l'oublierai jamais.\n\nTon Vincent",
+ es:"Mi bella,\n\nDieciocho lecciones. Conoces nuestras fiestas, nuestras expresiones y hasta nuestros mensajes. Pronto vas a entender todos los chistes de mi familia… hasta los más malos.\n\nGracias por hacer todo esto por nosotros. Por mí. Nunca lo voy a olvidar.\n\nTu Vincent"},
+{n:23,ti:"Toutes les leçons",fr:true,t:"Mon amour,\n\nTu as fini toutes les leçons. Toutes ! Je n'ai pas de mots… alors je vais utiliser les tiens : ¡qué orgullo!\n\nCette appli était mon cadeau pour nos un an. Mais le vrai cadeau, c'est toi : ta patience, ton courage, et ton envie de partager ma vie jusque dans ma langue.\n\nMaintenant, la vraie leçon commence : vivre tout ça ensemble, en français, en espagnol, et dans toutes les langues qu'on inventera.\n\nJe t'aime énormément.\n\nVincent",
+ es:"Mi amor,\n\nTerminaste todas las lecciones. ¡Todas! No tengo palabras… así que voy a usar las tuyas: ¡qué orgullo!\n\nEsta app era mi regalo por nuestro primer año. Pero el verdadero regalo eres tú: tu paciencia, tu valentía y tus ganas de compartir mi vida hasta en mi idioma.\n\nAhora empieza la verdadera lección: vivir todo esto juntos, en francés, en español y en todos los idiomas que inventemos.\n\nTe amo muchísimo.\n\nVincent"});
+LETTERS.sort((a,b)=>a.n-b.n);
+
+/* Mensajito del día de Vincent (cambia cada día) */
+const DAILY=[["Bonjour mon amour ! Passe une belle journée.","¡Buenos días, mi amor! Que tengas un lindo día."],["Je pense à toi.","Pienso en ti."],["Tu me manques déjà.","Ya te extraño."],["Souris, tu es magnifique.","Sonríe, estás magnífica."],["Bois un café pour moi !","¡Tómate un café por mí!"],["Tu es mon soleil.","Eres mi sol."],["Courage pour aujourd'hui, ma chérie.","Ánimo para hoy, mi querida."],["J'ai hâte de te voir.","Tengo muchas ganas de verte."],["Tu es la plus belle chose de ma vie.","Eres lo más bonito de mi vida."],["Un bisou pour toi, juste comme ça.","Un beso para ti, porque sí."],["Je suis fier de toi, tous les jours.","Estoy orgulloso de ti, todos los días."],["Aujourd'hui, apprends un mot et dis-le-moi ce soir.","Hoy aprende una palabra y dímela esta noche."],["Tu es mon endroit préféré.","Eres mi lugar favorito."],["Merci d'être dans ma vie.","Gracias por estar en mi vida."],["Je t'aime plus que le fromage. Et je suis français !","Te amo más que al queso. ¡Y eso que soy francés!"],["Prends soin de toi aujourd'hui.","Cuídate hoy."],["Tu es ma personne préférée.","Eres mi persona favorita."],["Mon cœur est à toi.","Mi corazón es tuyo."],["Une journée sans toi, c'est une journée trop longue.","Un día sin ti es un día demasiado largo."],["On se fait un câlin ce soir ?","¿Nos abrazamos esta noche?"],["Tu es plus douce qu'une crêpe au sucre.","Eres más dulce que una crêpe con azúcar."],["N'oublie pas : tu es incroyable.","No lo olvides: eres increíble."],["Je rêve déjà de nos prochaines vacances.","Ya sueño con nuestras próximas vacaciones."],["Ton rire est ma musique préférée.","Tu risa es mi música favorita."],["Tu illumines mes journées.","Iluminas mis días."],["Petit rappel : je t'aime.","Pequeño recordatorio: te amo."],["Avec toi, tout est plus facile.","Contigo, todo es más fácil."],["Je compte les heures avant de te voir.","Cuento las horas para verte."],["Tu es ma chance.","Eres mi suerte."],["Aujourd'hui, sois fière de toi.","Hoy, siéntete orgullosa de ti."],["Je t'envoie plein de bisous.","Te mando muchos besos."],["Tu es la reine de mon cœur.","Eres la reina de mi corazón."],["Ton sourire me rend heureux.","Tu sonrisa me hace feliz."],["On danse ce soir ? Même dans la cuisine !","¿Bailamos esta noche? ¡Aunque sea en la cocina!"],["Je t'aime, mi amor, my love, mon amour.","Te amo, en los tres idiomas."],["Tu es forte, tu es belle, tu es toi.","Eres fuerte, eres bella, eres tú."],["Je suis le plus chanceux du monde.","Soy el más afortunado del mundo."],["Fais une pause et pense à nous.","Haz una pausa y piensa en nosotros."],["Chaque jour avec toi est un cadeau.","Cada día contigo es un regalo."],["À ce soir, mon amour.","Hasta esta noche, mi amor."]];
+const dailyMsg=()=>{const d=daysTogether(),n=DAILY.length,x=DAILY[((d%n)+n)%n];return {t:x[0],es:x[1]}};
 
 const LBY={};LS.forEach((L,i)=>{L.i=i;LBY[L.id]=L});
 /* Explicaciones: [por qué es correcto, [por qué cada opción falsa no va, en el orden de o]] */
@@ -914,6 +1024,7 @@ const KEY="bonjour_jen_v1";
 const blank=()=>({v:1,opened:false,level:"A1",diff:.35,done:{},srs:{},tests:[],sinceTest:0,streak:0,lastDay:"",today:{d:"",min:0},slow:false,noMic:false,seen:[],lastNote:"",letters:[],pops:{},mine:[],reqs:[],upd:0});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+function migrate(){if(S.lettersV!==2){S.letters=(S.letters||[]).map(i=>[5,10,15,20][i]).filter(Boolean);S.lettersV=2}}migrate();
 let docRef=null,saveT=null;
 function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  clearTimeout(saveT);saveT=setTimeout(()=>{if(docRef)docRef.set(JSON.parse(JSON.stringify(S))).catch(()=>{})},800)}
@@ -1090,6 +1201,13 @@ function pickNote(){
  const k=free[Math.floor(Math.random()*free.length)];S.seen.push(k);S.lastNote=k;
  const [a,b]=k.split("-");return Object.assign({st:+a},NOTES[+a][+b])}
 const GIFT_FR="Joyeux anniversaire à ma copine que j'aime énormément.";
+const SPECIAL={"12-24":{ti:"¡Feliz Nochebuena!",t:"Joyeux réveillon, mon amour ! Ce soir, mon plus beau cadeau, c'est toi.",es:"¡Feliz Nochebuena, mi amor! Esta noche, mi regalo más bonito eres tú."},
+ "12-25":{ti:"¡Feliz Navidad!",t:"Joyeux Noël, ma chérie ! Merci d'être mon plus beau cadeau, tous les jours.",es:"¡Feliz Navidad, mi querida! Gracias por ser mi regalo más bonito, todos los días."},
+ "12-31":{ti:"¡Feliz fin de año!",t:"Dernier jour de l'année : merci pour chaque jour passé avec toi. À l'année prochaine, mon amour !",es:"Último día del año: gracias por cada día contigo. ¡Hasta el año que viene, mi amor!"},
+ "01-01":{ti:"¡Feliz año nuevo!",t:"Bonne année, mon cœur ! Je te souhaite tout le bonheur du monde. Moi, je veux juste toi.",es:"¡Feliz año, mi corazón! Te deseo toda la felicidad del mundo. Yo solo te quiero a ti."},
+ "02-14":{ti:"¡Feliz San Valentín!",t:"Joyeuse Saint-Valentin, mon amour. Un 14 de plus, et toujours le même cœur qui bat pour toi.",es:"Feliz San Valentín, mi amor. Un 14 más, y el mismo corazón que late por ti."},
+ "02-09":{ti:"¡Hoy es el cumpleaños de Vincent!",t:"C'est mon anniversaire aujourd'hui… Tu me le souhaites en français ? Mon plus beau cadeau, c'est toi.",es:"Hoy es mi cumpleaños… ¿Me lo deseas en francés? Mi regalo más bonito eres tú."}};
+const BDAYS=[["Joyeux anniversaire, mon amour ! Une année de plus, et tu es encore plus belle.","¡Feliz cumpleaños, mi amor! Un año más, y estás todavía más linda."],["Bon anniversaire, ma reine ! Aujourd'hui, le monde entier devrait fêter ta naissance.","¡Feliz cumpleaños, mi reina! Hoy el mundo entero debería celebrar que naciste."]];
 const BDAY_MSG={t:"Joyeux anniversaire, ma chérie ! Aujourd'hui, c'est ta journée. Je t'aime énormément.",es:"¡Feliz cumpleaños, mi querida! Hoy es tu día. Te amo muchísimo."};
 function noteHTML(n){
  const tr=!n.es?"":n.st>=3?`<button class="btn2" data-tr>Ver traducción</button><p class="muted" data-trx hidden>${esc(n.es)}</p>`:`<p class="muted" style="margin:4px 0 8px">${esc(n.es)}</p>`;
@@ -1109,13 +1227,13 @@ function back(){return `<button class="btn2" id="bk" style="margin-bottom:14px">
 function bindBack(){const b=$("#bk");if(b)b.onclick=home}
 function lettersView(){
  hush();window.scrollTo(0,0);theme("love");const n=doneCount();
- app.innerHTML=`<section class="band"><div class="wrap">${back()}<h1>Cartas secretas</h1><p>Vincent escribió una carta para cada etapa. Se abren solas cuando terminas 5, 10, 15 y 20 lecciones.</p></div></section>
-  <section class="wrap sec"><div class="grid3">${LETTERS.map((x,i)=>n>=x.n?`<button class="card lt" data-i="${i}"><span class="tag">Abierta</span><h3 style="margin-top:8px">${esc(x.ti)}</h3><span class="muted">${S.letters.includes(i)?"Volver a leer":"¡Nueva! Toca para leer"}</span></button>`:`<div class="card lt locked"><span class="tag" style="background:var(--line);color:var(--ink)">Cerrada</span><h3 style="margin-top:8px">Carta ${i+1}</h3><span class="muted">Se abre con ${x.n} lecciones · te faltan ${x.n-n}</span><div class="bar" style="margin-top:10px"><i style="width:${n/x.n*100}%"></i></div></div>`).join("")}</div></section>`;
+ app.innerHTML=`<section class="band"><div class="wrap">${back()}<h1>Cartas secretas</h1><p>Vincent escribió una carta para cada etapa. Se abren solas a medida que avanzas: con 1, 3, 5, 8, 10, 12, 15, 18, 20 lecciones… y una última cuando termines todo.</p></div></section>
+  <section class="wrap sec"><div class="grid3">${LETTERS.map((x,i)=>n>=x.n?`<button class="card lt" data-i="${i}"><span class="tag">Abierta</span><h3 style="margin-top:8px">${esc(x.ti)}</h3><span class="muted">${S.letters.includes(x.n)?"Volver a leer":"¡Nueva! Toca para leer"}</span></button>`:`<div class="card lt locked"><span class="tag" style="background:var(--line);color:var(--ink)">Cerrada</span><h3 style="margin-top:8px">Carta ${i+1}</h3><span class="muted">Se abre con ${x.n} lecciones · te faltan ${x.n-n}</span><div class="bar" style="margin-top:10px"><i style="width:${n/x.n*100}%"></i></div></div>`).join("")}</div></section>`;
  bindBack();app.querySelectorAll(".lt[data-i]").forEach(b=>b.onclick=()=>openLetter(+b.dataset.i));
 }
 function openLetter(i){
  hush();window.scrollTo(0,0);theme("love");const x=LETTERS[i];
- if(!S.letters.includes(i)){S.letters.push(i);save()}
+ if(!S.letters.includes(x.n)){S.letters.push(x.n);save()}
  app.innerHTML=`<section class="band"><div class="wrap">${back().replace("Volver","Todas las cartas")}<div class="letter"><h2>${esc(x.ti)}</h2><p class="lt-t">${esc(x.t)}</p>${x.es?"":vBtn(x.t)}${x.es?`<div class="row"><button class="play" data-say="${esc(x.t)}">Escuchar en francés</button><button class="btn2" data-tr>Ver traducción</button><p class="lt-t muted" data-trx hidden style="flex-basis:100%">${esc(x.es)}</p></div>`:""}</div></div></section>`;
  $("#bk").onclick=lettersView;bindNote();
 }
@@ -1171,9 +1289,23 @@ const MONTHLY={13:["Un an et un mois. Cada 14 te elijo otra vez, mi amor.","Un a
  22:["Vingt-deux mois : on se rapproche de deux ans !","Veintidós meses: ¡ya casi dos años!"],
  23:["Vingt-trois mois. Le mois prochain, deux ans… J'ai hâte.","Veintitrés meses. El próximo mes, dos años… No puedo esperar."]};
 function monthsTogether(d){return (d.getFullYear()-2025)*12+d.getMonth()-11}
+Object.assign(MONTHLY,{25:["Deux ans et un mois. Et toujours ce sourire quand je pense à toi.","Dos años y un mes. Y siempre esa sonrisa cuando pienso en ti."],
+ 26:["Vingt-six mois. Tu es toujours ma première pensée le matin.","Veintiséis meses. Sigues siendo mi primer pensamiento de la mañana."],
+ 27:["Vingt-sept mois ensemble : je t'aime plus que les crêpes. Et c'est beaucoup.","Veintisiete meses juntos: te amo más que a las crêpes. Y eso es mucho."],
+ 28:["Vingt-huit mois. Chaque 14, je me rappelle la chance que j'ai.","Veintiocho meses. Cada 14 recuerdo la suerte que tengo."],
+ 29:["Vingt-neuf mois, mon cœur. On continue comme ça pour toujours ?","Veintinueve meses, mi corazón. ¿Seguimos así para siempre?"],
+ 30:["Deux ans et demi ! Trente mois de rires, de câlins et de mots doux.","¡Dos años y medio! Treinta meses de risas, abrazos y palabras dulces."],
+ 31:["Trente et un mois. Boston paraît si loin, et pourtant c'était hier.","Treinta y un meses. Boston parece tan lejos, y sin embargo fue ayer."],
+ 32:["Trente-deux mois. Tu es ma maison, où que l'on soit.","Treinta y dos meses. Tú eres mi hogar, estemos donde estemos."],
+ 33:["Trente-trois mois avec la plus belle Équatorienne du monde.","Treinta y tres meses con la ecuatoriana más linda del mundo."],
+ 34:["Trente-quatre mois. Merci pour chaque jour, même les plus difficiles.","Treinta y cuatro meses. Gracias por cada día, incluso los más difíciles."],
+ 35:["Trente-cinq mois. Le mois prochain, trois ans… Je t'aime, mon amour.","Treinta y cinco meses. El próximo mes, tres años… Te amo, mi amor."]});
+const MGEN=[["Encore un 14 ensemble. Je t'aime toujours plus, mon cœur.","Otro 14 juntos. Te amo cada vez más, mi corazón."],["Un mois de plus à tes côtés : mon cadeau préféré.","Un mes más a tu lado: mi regalo favorito."],["Le 14, c'est notre jour. Et chaque jour avec toi est un peu le 14.","El 14 es nuestro día. Y cada día contigo es un poco 14."],["Encore un mois, encore mille raisons de t'aimer.","Otro mes, otras mil razones para amarte."],["Merci pour ce mois de plus, mon amour.","Gracias por este mes más, mi amor."],["Tu es toujours ma plus belle histoire.","Sigues siendo mi historia más bonita."]];
+const YEARS={2:["Deux ans ensemble ! Deux ans de bonheur, et ce n'est que le début.","¡Dos años juntos! Dos años de felicidad, y esto es solo el comienzo."],3:["Trois ans, mon amour. Je t'aimerai encore dans trente.","Tres años, mi amor. Te seguiré amando dentro de treinta."]};
 function monthlyMsg(m){
+ if(m%12===0&&YEARS[m/12]){const y=m/12;return {ti:`¡${y} años juntos!`,t:YEARS[y][0],es:YEARS[y][1]}}
  if(m%12===0){const y=m/12;return {ti:y===1?"¡1 año juntos!":`¡${y} años juntos!`,t:`${y===1?"Un an":y+" ans"} ensemble. Joyeux anniversaire, mon amour. À toutes les années qui viennent !`,es:`${y===1?"Un año":y+" años"} juntos. Feliz aniversario, mi amor. ¡Por todos los años que vienen!`}}
- const z=MONTHLY[m]||["Encore un 14 ensemble. Je t'aime toujours plus, mon cœur.","Otro 14 juntos. Te amo cada vez más, mi corazón."];
+ const z=MONTHLY[m]||MGEN[m%MGEN.length];
  return {ti:`¡${m} meses juntos!`,t:z[0],es:z[1]}}
 const nth=(y,mo,wd,n)=>{const d=new Date(y,mo-1,1);d.setDate(1+((wd-d.getDay()+7)%7)+(n-1)*7);return d};
 const lastWd=(y,mo,wd)=>{const d=new Date(y,mo,0);d.setDate(d.getDate()-((d.getDay()-wd+7)%7));return d};
@@ -1203,6 +1335,27 @@ const EVENTS=[
 {id:"armistice",d:y=>new Date(y,10,11),b:3,a:0,ti:"El 11 de noviembre",es:"Feriado que recuerda el fin de la Primera Guerra Mundial (1918). En cada pueblo hay una ceremonia frente al monumento a los caídos.",ph:[["l'armistice","el armisticio"],["un jour férié","un día feriado"]],q:[q2("El 11 de noviembre recuerda…",["el fin de la Primera Guerra Mundial","la Revolución","Navidad","la toma de la Bastilla"])]},
 {id:"beaujolais",d:y=>nth(y,11,4,3),b:3,a:1,ti:"Le Beaujolais nouveau",es:"El tercer jueves de noviembre sale el vino nuevo de Beaujolais, y los bares lo anuncian con un cartel: « Le Beaujolais nouveau est arrivé ! ».",ph:[["Le Beaujolais nouveau est arrivé !","¡Llegó el Beaujolais nuevo!"],["un verre de vin","una copa de vino"],["Santé !","¡Salud!"]],q:[q2("El Beaujolais nouveau es…",["un vino nuevo","un queso","un pan","un baile"])]}
 ];
+
+/* Más fiestas, tradiciones y los 11 días feriados oficiales */
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+EVENTS.push(
+{id:"mardigras",d:y=>addD(easter(y),-47),b:6,a:0,ti:"Mardi gras y el Carnaval",es:"El « martes graso », antes de la Cuaresma: se comen crêpes y beignets (buñuelos), y los niños van disfrazados a la escuela. Los carnavales más famosos son el de Niza, con su batalla de flores, y el de Dunkerque.",ph:[["Mardi gras","martes de carnaval"],["un déguisement","un disfraz"],["les beignets","los buñuelos"],["Tu te déguises en quoi ?","¿De qué te disfrazas?"]],q:[q2("En Mardi gras, los niños…",["van disfrazados","no van a la escuela","comen galette","buscan huevos"]),q2("« Un déguisement » es…",["un disfraz","un desayuno","un regalo","un desfile"])]},
+{id:"grandmeres",d:y=>nth(y,3,0,1),b:5,a:0,ti:"La fête des grands-mères",es:"El primer domingo de marzo se celebra a las abuelas: los nietos les llevan flores o un dibujo, y muchas veces se almuerza juntos.",ph:[["Bonne fête, mamie !","¡Feliz día, abuelita!"],["mamie, papi","abuelita, abuelito"],["un dessin","un dibujo"]],q:[q2("« Mamie » es…",["abuelita","mamá","tía","madrina"])]},
+{id:"lundipaques",d:y=>addD(easter(y),1),b:2,a:0,fer:1,ti:"El lunes de Pascua",es:"Día feriado: las familias terminan los chocolates, salen de paseo y en algunas regiones del sur comen una gran tortilla de Pascua, l'omelette pascale.",ph:[["le lundi de Pâques","el lunes de Pascua"],["un jour férié","un día feriado"],["une omelette","una tortilla"],["On se promène ?","¿Salimos a pasear?"]],q:[q2("El lunes de Pascua es…",["un día feriado","un día de escuela normal","el día de los regalos","el día de la galette"])]},
+{id:"victoire",d:y=>new Date(y,4,8),b:4,a:0,fer:1,ti:"El 8 de mayo, la Victoria de 1945",es:"Feriado que recuerda el fin de la Segunda Guerra Mundial en Europa, con ceremonias frente a los monumentos. Con el 1 de mayo y la Ascensión, mayo está lleno de feriados: ¡a los franceses les encanta « faire le pont »!",ph:[["la Victoire","la Victoria"],["faire le pont","hacer puente"],["un long week-end","un fin de semana largo"]],q:[q2("« Faire le pont » significa…",["no trabajar el día entre un feriado y el fin de semana","construir un puente","cruzar un río","trabajar el domingo"])]},
+{id:"ascension",d:y=>addD(easter(y),39),b:5,a:0,fer:1,ti:"La Ascensión y su famoso puente",es:"La Ascensión siempre cae un jueves, así que muchos franceses se toman el viernes para tener cuatro días seguidos: « le pont de l'Ascension ». ¡Las carreteras y los trenes se llenan!",ph:[["le pont de l'Ascension","el puente de la Ascensión"],["poser un jour","tomarse un día libre"],["partir en week-end","irse de fin de semana"]],q:[q2("La Ascensión siempre cae…",["un jueves","un lunes","un domingo","un viernes"]),q2("« Poser un jour » significa…",["tomarse un día libre","poner la mesa","posar para una foto","trabajar un día más"])]},
+{id:"pentecote",d:y=>addD(easter(y),50),b:4,a:0,fer:1,ti:"El lunes de Pentecostés",es:"Un feriado especial: desde 2004 es también la « journée de solidarité », un día de trabajo sin paga para ayudar a las personas mayores. En la práctica, muchos franceses no trabajan y los niños no tienen clases.",ph:[["le lundi de Pentecôte","el lunes de Pentecostés"],["la journée de solidarité","el día de solidaridad"],["Tu travailles lundi ?","¿Trabajas el lunes?"]],q:[q2("La « journée de solidarité » sirve para…",["ayudar a las personas mayores","celebrar la música","comer crêpes","votar"])]},
+{id:"saintjean",d:y=>new Date(y,5,23),b:4,a:1,ti:"Los fuegos de San Juan",es:"La noche del 23 al 24 de junio, sobre todo en Bretaña, se encienden grandes fogatas (les feux de la Saint-Jean) para celebrar el comienzo del verano, y se baila alrededor.",ph:[["les feux de la Saint-Jean","las fogatas de San Juan"],["un grand feu","una gran fogata"],["l'été","el verano"]],q:[q2("Para San Juan se encienden…",["grandes fogatas","velas en las ventanas","fuegos en el mar","árboles de Navidad"])]},
+{id:"tour",d:y=>nth(y,7,6,1),b:3,a:20,ti:"El Tour de France",es:"Cada julio, durante tres semanas, la carrera de bicicletas más famosa del mundo recorre Francia. La gente hace picnic al borde de la carretera para ver pasar a los ciclistas y la caravana publicitaria, que regala de todo.",ph:[["le Tour de France","el Tour de Francia"],["le maillot jaune","la camiseta amarilla del líder"],["un pique-nique","un picnic"],["Allez, allez !","¡Vamos, vamos!"]],q:[q2("El líder del Tour lleva…",["le maillot jaune","le maillot rouge","un chapeau","une cape"])]},
+{id:"pardon",d:y=>new Date(y,6,26),b:4,a:0,ti:"Los « pardons » de Bretaña",es:"En verano, muchos pueblos bretones celebran su « pardon »: una procesión con trajes tradicionales y estandartes, y después fiesta, música y crêpes. El más grande es el de Sainte-Anne-d'Auray, a fines de julio.",ph:[["un pardon","una fiesta religiosa bretona"],["une procession","una procesión"],["la coiffe","el tocado bretón de encaje"]],q:[q2("Un « pardon » bretón es…",["una procesión y una fiesta","una disculpa","un postre","un barco"])]},
+{id:"patrimoine",d:y=>nth(y,9,6,3),b:6,a:1,ti:"Las Jornadas del Patrimonio",es:"El tercer fin de semana de septiembre, castillos, ministerios y monumentos que normalmente están cerrados abren sus puertas, casi siempre gratis.",ph:[["les Journées du patrimoine","las Jornadas del Patrimonio"],["un château","un castillo"],["C'est gratuit !","¡Es gratis!"]],q:[q2("En las Jornadas del Patrimonio, muchos monumentos son…",["gratis","más caros","cerrados","solo para niños"])]},
+{id:"halloween",d:y=>new Date(y,9,31),b:4,a:0,ti:"Halloween en Francia",es:"Halloween existe en Francia, pero es mucho más discreto que en Estados Unidos: algunas fiestas de disfraces y niños que piden dulces. Al día siguiente es la Toussaint, mucho más importante.",ph:[["Des bonbons ou un sort !","¡Dulce o truco!"],["une citrouille","una calabaza"],["les bonbons","los dulces"]],q:[q2("« Une citrouille » es…",["una calabaza","una bruja","un dulce","una vela"])]},
+{id:"stnicolas",d:y=>new Date(y,11,6),b:4,a:0,ti:"San Nicolás",es:"El 6 de diciembre, en el este (Alsacia, Lorena) y en el norte de Francia, San Nicolás trae dulces y pan de especias a los niños que se portaron bien. En Nancy hay un gran desfile.",ph:[["Saint Nicolas","San Nicolás"],["le pain d'épices","el pan de especias"],["les enfants sages","los niños que se portan bien"]],q:[q2("San Nicolás se celebra sobre todo…",["en el este y el norte de Francia","en Bretaña","solo en París","en el sur"])]},
+{id:"lumieres",d:y=>new Date(y,11,8),b:4,a:3,ti:"La Fiesta de las Luces de Lyon",es:"Alrededor del 8 de diciembre, los habitantes de Lyon ponen velitas (des lumignons) en sus ventanas, y la ciudad se llena de espectáculos de luz sobre los edificios. ¡Vienen millones de visitantes!",ph:[["la Fête des Lumières","la Fiesta de las Luces"],["des bougies","unas velas"],["C'est magnifique !","¡Es magnífico!"]],q:[q2("En Lyon, el 8 de diciembre, la gente pone en las ventanas…",["velas","flores","banderas","calabazas"])]},
+{id:"soldes",d:y=>nth(y,1,3,2),b:3,a:7,ti:"Las rebajas de enero",es:"En Francia, las rebajas (les soldes) tienen fechas fijadas por ley: dos veces al año, en invierno (enero) y en verano (junio-julio). El primer día, ¡las tiendas se llenan desde temprano!",ph:[["les soldes","las rebajas"],["moins cinquante pour cent","menos cincuenta por ciento"],["C'est une bonne affaire !","¡Es una ganga!"]],q:[q2("« Une bonne affaire » es…",["una ganga","un negocio de familia","un asunto serio","una tienda"])]});
+EVENTS.push({id:"jourdelan",d:y=>new Date(y,0,1),b:0,a:0,fer:1,ti:"El Día de Año Nuevo",es:"Primer día del año y día feriado: después del réveillon se descansa, se come en familia, y se empieza a desear « bonne année » a todo el mundo… ¡durante todo enero!",ph:[["le jour de l'An","el día de Año Nuevo"],["Bonne année, bonne santé !","¡Feliz año y buena salud! (la fórmula clásica)"]],q:[q2("La fórmula clásica para el Año Nuevo es…",["Bonne année, bonne santé !","Joyeux Noël !","Bon appétit !","Bonne nuit !"])]});
+["muguet","juillet","aout","toussaint","armistice","noel"].forEach(id=>{const e=EVENTS.find(x=>x.id===id);if(e)e.fer=1});
+const ferTag=ev=>ev.fer?`<span class="tag" style="background:var(--red);color:#fff;margin-left:6px">Día feriado</span>`:"";
 function today0(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 function evNext(ev){const t=today0();for(const y of [t.getFullYear()-1,t.getFullYear(),t.getFullYear()+1]){const d=ev.d(y);const diff=Math.round((d-t)/86400000);if(diff>=-ev.a)return {date:d,diff}}return null}
 function activeEvents(){return EVENTS.map(ev=>({ev,n:evNext(ev)})).filter(x=>x.n&&x.n.diff<=x.ev.b)}
@@ -1210,7 +1363,7 @@ const fmtD=d=>d.toLocaleDateString("es",{day:"numeric",month:"long"});
 function when(n){return n.diff===0?"¡Hoy!":n.diff===1?"Mañana":n.diff>0?`En ${n.diff} días · ${fmtD(n.date)}`:`Fue el ${fmtD(n.date)}`}
 function eventView(id){
  hush();window.scrollTo(0,0);const ev=EVENTS.find(e=>e.id===id),n=evNext(ev);theme(ev.mine||id==="vin"||id==="valentin"?"love":"fr");
- app.innerHTML=`<section class="band"><div class="wrap">${back()}<span class="tag">${esc(n?when(n):"")}</span><h1 style="margin-top:10px">${esc(ev.ti)}</h1><p>${esc(ev.es)}</p></div></section>
+ app.innerHTML=`<section class="band"><div class="wrap">${back()}<span class="tag">${esc(n?when(n):"")}</span>${ferTag(ev)}<h1 style="margin-top:10px">${esc(ev.ti)}</h1><p>${esc(ev.es)}</p></div></section>
   <section class="wrap sec"><h2>Frases para ese día</h2><div class="voc">${ev.ph.map(p=>`<button class="vw" data-say="${esc(p[0])}"><b>${esc(p[0])}</b><span class="muted">${esc(p[1])}</span></button>`).join("")}</div>
   ${ev.q.length?`<div class="row"><button class="btn" id="eq">Mini-lección: ${ev.q.length} pregunta${ev.q.length>1?"s":""}</button></div>`:""}</section>`;
  bindBack();bindNote();
@@ -1221,19 +1374,20 @@ function eventView(id){
 function calView(){
  hush();window.scrollTo(0,0);theme("fr");
  const list=EVENTS.filter(e=>!e.mine).map(ev=>({ev,n:evNext(ev)})).filter(x=>x.n).sort((a,b)=>a.n.date-b.n.date);
- app.innerHTML=`<section class="band"><div class="wrap">${back()}<h1>Fechas francesas</h1><p>Las fiestas y costumbres de Francia (y de Bretaña), en orden. Unos días antes de cada una, aparece en tu inicio.</p></div></section>
-  <section class="wrap sec"><div class="path">${list.map(x=>`<button class="lrow" data-ev="${x.ev.id}"><span class="n" style="width:auto;padding:0 10px;border-radius:12px;font-size:13px">${esc(fmtD(x.n.date))}</span><span class="t">${esc(x.ev.ti)}<small>${esc(when(x.n))}</small></span></button>`).join("")}</div></section>`;
+ app.innerHTML=`<section class="band"><div class="wrap">${back()}<h1>Fechas francesas</h1><p>Las fiestas y costumbres de Francia (y de Bretaña), en orden. Francia tiene 11 días feriados oficiales, marcados en rojo. Unos días antes de cada fiesta, aparece en tu inicio.</p></div></section>
+  <section class="wrap sec"><div class="path">${list.map(x=>`<button class="lrow" data-ev="${x.ev.id}"><span class="n" style="width:auto;padding:0 10px;border-radius:12px;font-size:13px">${esc(fmtD(x.n.date))}</span><span class="t">${esc(x.ev.ti)}${ferTag(x.ev)}<small>${esc(when(x.n))}</small></span></button>`).join("")}</div></section>`;
  bindBack();app.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>eventView(b.dataset.ev));
 }
 function todayCards(){
  const t=today0(),cards=[];
  if(t.getDate()===14&&monthsTogether(t)>0){const m=monthlyMsg(monthsTogether(t));cards.push(`<div class="card ev love"><span class="tag">Hoy es 14</span><h3 style="margin-top:8px">${esc(m.ti)}</h3><p class="cq">${esc(m.t)}</p><p class="muted" style="margin:0 0 10px">${esc(m.es)}</p><button class="play" data-say="${esc(m.t)}">Escuchar</button></div>`)}
- activeEvents().forEach(({ev,n})=>cards.push(`<button class="card ev tl ${ev.mine||ev.id==="vin"?"love":""}" data-ev="${ev.id}"><span class="tag">${esc(when(n))}</span><h3 style="margin-top:6px">${esc(ev.ti)}</h3><span class="muted">${ev.mine?"Un mensaje especial para ti":"Toca para aprender las frases de ese día"}</span></button>`));
+ activeEvents().forEach(({ev,n})=>cards.push(`<button class="card ev tl ${ev.mine||ev.id==="vin"?"love":""}" data-ev="${ev.id}"><span class="tag">${esc(when(n))}</span>${ferTag(ev)}<h3 style="margin-top:6px">${esc(ev.ti)}</h3><span class="muted">${ev.mine?"Un mensaje especial para ti":"Toca para aprender las frases de ese día"}</span></button>`));
  return cards.length?`<section class="wrap sec" style="padding-bottom:0"><h2>Hoy y estos días</h2><div class="tools">${cards.join("")}</div></section>`:""}
 function celebrate(){
  const t=today0(),k=dayStr(t);if(S.pops&&S.pops[k])return;
- let ti="",msg=null;
- if(t.getMonth()===0&&t.getDate()===26){ti="¡Feliz cumpleaños, mi amor!";msg=BDAY_MSG}
+ let ti="",msg=null;const md=String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+ if(t.getMonth()===0&&t.getDate()===26){ti="¡Feliz cumpleaños, mi amor!";const v=t.getFullYear()%3;msg=v===0?BDAY_MSG:{t:BDAYS[v-1][0],es:BDAYS[v-1][1]}}
+ else if(SPECIAL[md]){ti=SPECIAL[md].ti;msg=SPECIAL[md]}
  else if(t.getDate()===14&&monthsTogether(t)>0){const m=monthlyMsg(monthsTogether(t));ti=m.ti;msg=m}
  if(!msg)return;
  S.pops=S.pops||{};S.pops[k]=1;save();
@@ -1286,6 +1440,33 @@ const PB=[
 {k:"cuidate cuidado",es:"Cuídate.",fr:"Prends soin de toi.",why:"Prendre soin de = cuidar de. Prends es el imperativo.",alts:[["Fais attention à toi.","Ten cuidado."]],l:"amour"},
 {k:"hace calor",es:"Hace calor.",fr:"Il fait chaud.",why:"Para el clima se usa « il fait »: il fait chaud, il fait froid, il fait beau.",alts:[["Il fait trop chaud !","¡Hace demasiado calor!"]],l:"etre"},
 {k:"tengo ganas de verte quiero verte",es:"Tengo ganas de verte.",fr:"J'ai hâte de te voir.",why:"Avoir hâte de = tener muchas ganas de (algo que va a pasar).",alts:[["J'ai envie de te voir.","Tengo ganas de verte."]],l:"amour"}];
+
+PB.push(
+{k:"dormiste bien",es:"¿Dormiste bien?",fr:"Tu as bien dormi ?",why:"Avoir bien dormi = haber dormido bien: passé composé con avoir.",alts:[["Bien dormi ?","Forma corta, muy común."]],l:"histoire"},
+{k:"que haces haciendo",es:"¿Qué haces?",fr:"Tu fais quoi ?",why:"Faire = hacer. Quoi va al final en el francés hablado.",alts:[["Qu'est-ce que tu fais ?","Forma más correcta."]],l:"familier"},
+{k:"como estuvo tu dia",es:"¿Cómo estuvo tu día?",fr:"Ta journée s'est bien passée ?",why:"Se passer = pasar, ir. Journée = el día (su duración).",alts:[["Ça a été, ta journée ?","Familiar."]],l:"histoire"},
+{k:"te invito a cenar",es:"Te invito a cenar.",fr:"Je t'invite à dîner.",why:"Inviter à + verbo = invitar a.",alts:[["On va au resto ?","¿Vamos al restaurante? (familiar)"]],l:"repas"},
+{k:"estoy enferma enfermo",es:"Estoy enferma.",fr:"Je suis malade.",why:"Malade = enferma; es igual en masculino y femenino.",alts:[["J'ai de la fièvre.","Tengo fiebre."]],l:"vivre"},
+{k:"me duele la cabeza dolor",es:"Me duele la cabeza.",fr:"J'ai mal à la tête.",why:"Avoir mal à = doler. Literalmente « tengo mal a la cabeza ».",alts:[["J'ai mal au ventre.","Me duele la barriga."]],l:"vivre"},
+{k:"estoy aburrida aburrimiento",es:"Estoy aburrida.",fr:"Je m'ennuie.",why:"S'ennuyer = aburrirse. Ojo: « ennuyeux » es lo que aburre.",alts:[["C'est ennuyeux.","Es aburrido."]],l:"familier"},
+{k:"tengo sed",es:"Tengo sed.",fr:"J'ai soif.",why:"La sed también se « tiene »: j'ai soif.",alts:[["Je voudrais de l'eau.","Quisiera agua."]],l:"etre"},
+{k:"que dia tan bonito lindo",es:"¡Qué día tan bonito!",fr:"Quelle belle journée !",why:"Quel / quelle = qué, para exclamar. Journée es femenino.",alts:[["Il fait beau !","¡Hace buen tiempo!"]],l:"etre"},
+{k:"vamos de compras",es:"¿Vamos de compras?",fr:"On va faire du shopping ?",why:"Faire du shopping = ir de compras.",alts:[["On va faire les magasins ?","Otra forma muy común."]],l:"mode"},
+{k:"me encanta tu familia",es:"Me encanta tu familia.",fr:"J'adore ta famille.",why:"Ta = tu (femenino, porque famille es femenino).",alts:[["Ta famille est adorable.","Tu familia es adorable."]],l:"famille"},
+{k:"tu mama cocina muy rico",es:"Tu mamá cocina muy rico.",fr:"Ta mère cuisine très bien.",why:"Cuisiner = cocinar. Très bien = muy bien.",alts:[["C'est délicieux, merci !","¡Está delicioso, gracias!"]],l:"famille"},
+{k:"estoy aprendiendo frances",es:"Estoy aprendiendo francés.",fr:"J'apprends le français.",why:"En francés el presente sirve para « estoy aprendiendo ». Los idiomas llevan artículo: le français.",alts:[["Je parle un peu français.","Hablo un poco de francés."]],l:"er"},
+{k:"estoy nerviosa",es:"Estoy nerviosa.",fr:"Je suis stressée.",why:"Stressée en femenino. « Nerveuse » también existe.",alts:[["J'ai le trac.","Tengo nervios (antes de hablar en público)."]],l:"etre"},
+{k:"te admiro",es:"Te admiro.",fr:"Je t'admire.",why:"Te se vuelve t' delante de vocal.",alts:[["Tu es mon modèle.","Eres mi ejemplo."]],l:"amour"},
+{k:"confio en ti confianza",es:"Confío en ti.",fr:"J'ai confiance en toi.",why:"Avoir confiance en = confiar en (literalmente « tener confianza en »).",alts:[["Je te fais confiance.","Confío en ti (otra forma)."]],l:"amour"},
+{k:"eres mi mejor amigo",es:"Eres mi mejor amigo.",fr:"Tu es mon meilleur ami.",why:"Meilleur = mejor. Ami en masculino porque es él.",alts:[["Tu es tout pour moi.","Eres todo para mí."]],l:"amour"},
+{k:"quiero conocer bretaña",es:"Quiero conocer Bretaña.",fr:"Je veux découvrir la Bretagne.",why:"Découvrir = descubrir, conocer un lugar. Las regiones llevan artículo: la Bretagne.",alts:[["Tu me montres la Bretagne ?","¿Me muestras Bretaña?"]],l:"voyage"},
+{k:"extraño ecuador mi pais",es:"Extraño Ecuador.",fr:"L'Équateur me manque.",why:"Como « tu me manques »: el país es el sujeto, lo que falta.",alts:[["Ma famille me manque.","Extraño a mi familia."]],l:"amour"},
+{k:"ven aqui",es:"Ven aquí.",fr:"Viens ici.",why:"Viens = ven (imperativo de venir).",alts:[["Viens, mon amour.","Ven, mi amor."]],l:"amour"},
+{k:"que rico huele",es:"¡Qué rico huele!",fr:"Ça sent bon !",why:"Sentir = oler. Ça sent bon = huele bien.",alts:[["Ça a l'air délicieux !","¡Se ve delicioso!"]],l:"cuisine"},
+{k:"estoy llena comi mucho",es:"Estoy llena.",fr:"J'ai trop mangé !",why:"Mejor que « je suis pleine », que puede sonar raro. « J'ai trop mangé » = comí demasiado.",alts:[["Je n'ai plus faim.","Ya no tengo hambre."]],l:"repas"},
+{k:"te llamo luego",es:"Te llamo luego.",fr:"Je t'appelle plus tard.",why:"Plus tard = más tarde.",alts:[["On s'appelle ?","¿Hablamos por teléfono?"]],l:"sms"},
+{k:"me haces reir",es:"Me haces reír.",fr:"Tu me fais rire.",why:"Faire rire = hacer reír.",alts:[["Tu es trop drôle !","¡Eres muy gracioso!"]],l:"amour"});
+
 let sampleFn=null;
 const STOP=new Set("el la los las de del que a al en te me mi mis tu y o un una es lo por para con se su muy".split(" "));
 function pbSearch(q){const w=norm(q).split(" ").filter(x=>x.length>1&&!STOP.has(x));if(!w.length)return [];
@@ -1398,12 +1579,13 @@ function home(){
    </div></div>
   </div></section>
   ${todayCards()}
+  <section class="wrap sec" style="padding-bottom:0"><div class="card" style="border-color:var(--rose)"><span class="tag" style="background:var(--rose);color:#fff">Mensajito del día de Vincent</span><p class="cq" style="margin:10px 0 2px">${esc(dailyMsg().t)}</p><p class="muted" style="margin:0 0 10px">${esc(dailyMsg().es)}</p><button class="play" data-say="${esc(dailyMsg().t)}">Escuchar</button></div></section>
   <section class="wrap sec" style="padding-bottom:0"><div class="card tbox"><h2 style="margin:0 0 6px">Dile algo a Vincent en francés</h2><p class="muted" style="margin:0 0 10px">Escribe en español lo que le quieres decir: te doy la traducción, la explicación y otras maneras de decirlo.</p><div class="row" style="margin:0"><input class="inp" id="hq" placeholder="Ej.: Te extraño mucho" style="flex:1 1 240px"><button class="btn" id="hgo">Traducir</button></div></div></section>
   <section class="wrap sec"><div class="tools">
    <div class="card wd"><span class="tag">Palabra del día</span><p class="wf">${esc(w.fr)}</p><p class="muted" style="margin:0 0 10px">${esc(w.es)}</p><button class="play" data-say="${esc(w.fr)}">Escuchar</button></div>
    <button class="card tl" id="tc"><h3>Mi cuaderno</h3><span class="muted">${ALLVOC.filter(v=>S.done[v.l]).length} palabras aprendidas, con audio</span></button>
    <button class="card tl" id="tm"><h3>Juego de memoria</h3><span class="muted">Encuentra las parejas francés–español</span></button>
-   <button class="card tl" id="tl"><h3>Cartas secretas</h3><span class="muted">${LETTERS.filter(x=>doneCount()>=x.n).length}/4 abiertas${nextL?` · la próxima con ${nextL.n} lecciones`:""}</span>${LETTERS.some((x,i)=>doneCount()>=x.n&&!S.letters.includes(i))?`<span class="tag" style="background:var(--rose);color:#fff;margin-top:6px">¡Tienes una carta sin leer!</span>`:""}</button>
+   <button class="card tl" id="tl"><h3>Cartas secretas</h3><span class="muted">${LETTERS.filter(x=>doneCount()>=x.n).length}/${LETTERS.length} abiertas${nextL?` · la próxima con ${nextL.n} lecciones`:""}</span>${LETTERS.some(x=>doneCount()>=x.n&&!S.letters.includes(x.n))?`<span class="tag" style="background:var(--rose);color:#fff;margin-top:6px">¡Tienes una carta sin leer!</span>`:""}</button>
    <button class="card tl" id="tf"><h3>Fechas francesas</h3><span class="muted">Fiestas y costumbres de Francia y Bretaña</span></button>
   </div></section>
   <section class="wrap sec"><h2>Tu camino</h2>
