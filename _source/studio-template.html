@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio de Vincent</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11142a);--ink:light-dark(#17193a,#f3f1fb);--blue:#1f3c99;--rose:#c92a62;--yel:#ffd100;--card:light-dark(#f3f5fd,#1c2140);--line:light-dark(#dbe0f3,#2e3560);--mute:light-dark(#5a5f80,#aeb2d0);--ok:light-dark(#18794e,#5fd39a);--ko:light-dark(#c62828,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--card);border:2px solid var(--line)}
+button.p{background:var(--rose);color:#fff;border-color:var(--rose)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+header{background:var(--blue);color:#fff;padding:22px 0}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+ol li{margin:4px 0}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;flex:1 1 200px}
+.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .3s}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.ph .t{font-weight:600}
+.ph small{display:block;color:var(--mute);font-weight:400}
+.st{font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--line)}
+.st.g{background:var(--ok);color:#fff}.st.r{background:var(--rose);color:#fff}.st.o{background:var(--blue);color:#fff}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{min-height:38px;padding:4px 10px;font-size:14px}
+.rec{background:var(--ko)!important;color:#fff!important;border-color:var(--ko)!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#log{font-size:14px;color:var(--mute);min-height:1.5em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Studio de Vincent</h1><p style="margin:0">Ta voix pour toutes les phrases de « Bonjour, Jennifer ». Page rien que pour toi : elle n'apparaît pas dans son appli.</p></div></header>
+<main class="w">
+
+<div class="card">
+ <h2>Comment ça marche</h2>
+ <ol>
+  <li>Sur <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>, prends l'offre Starter, puis <b>Voices → Add a new voice → Instant Voice Clone</b>. Enregistre 1 à 5 minutes de ta voix en français, en parlant naturellement.</li>
+  <li>Dans ElevenLabs, va dans <b>Developers → API Keys</b>, crée une clé avec le droit « Text to Speech » et « Voices (lecture) », puis colle-la ci-dessous. Elle reste sur ton appareil et n'est envoyée qu'à ElevenLabs.</li>
+  <li>Choisis ta voix, teste une phrase, puis clique sur <b>Générer tout ce qui manque</b>. Pour les messages perso, tu peux aussi t'enregistrer toi-même avec le bouton micro.</li>
+  <li>Clique sur <b>Télécharger le fichier</b> et envoie le .zip à Claude dans la conversation : il l'ajoute à l'appli, et Jennifer verra le bouton « Voz de Vincent ».</li>
+ </ol>
+ <p class="muted" style="margin:0">Tout ce que tu génères ou enregistres est gardé sur cet appareil : tu peux fermer la page et reprendre plus tard.</p>
+</div>
+
+<div class="card">
+ <h2>1. ElevenLabs</h2>
+ <div class="row"><input id="key" type="password" placeholder="Ta clé API ElevenLabs" autocomplete="off" style="flex:1 1 280px"><label class="row" style="gap:6px"><input type="checkbox" id="keep" style="min-height:0"> Retenir sur cet appareil</label></div>
+ <div class="row" style="margin-top:10px"><button id="lv">Charger mes voix</button><select id="voice" style="flex:1 1 220px"><option value="">Choisis ta voix</option></select>
+  <select id="model"><option value="eleven_multilingual_v2">Multilingual v2 (recommandé)</option><option value="eleven_turbo_v2_5">Turbo v2.5 (moins cher)</option></select></div>
+ <div class="row" style="margin-top:10px"><button id="test">Tester avec « Je t'aime. »</button><span id="tmsg" class="muted"></span></div>
+</div>
+
+<div class="card">
+ <h2>2. Les phrases</h2>
+ <div class="row"><div class="bar"><i id="pb"></i></div><b id="pc"></b></div>
+ <p class="muted" id="sum"></p>
+ <div class="row"><button class="p" id="all">Générer tout ce qui manque</button><button id="stop" disabled>Pause</button><button class="p" id="zip">Télécharger le fichier</button></div>
+ <p id="log"></p>
+ <div class="tabs" id="tabs" style="margin:12px 0"></div>
+ <input id="q" placeholder="Chercher une phrase" style="width:100%;margin-bottom:6px">
+ <div id="list"></div>
+ <div class="row" style="margin-top:10px"><button id="more" hidden>Afficher plus</button></div>
+</div>
+
+<div class="card"><h2>Recommencer</h2><p class="muted">Efface toutes les voix gardées sur cet appareil (pas celles déjà dans l'appli de Jennifer).</p><button id="wipe">Tout effacer sur cet appareil</button></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const PH=/*PHRASES*/[];
+const CAT={perso:"Messages perso",notes:"Petits mots",conv:"Conversation",lecons:"Leçons",libreta:"Carnet de phrases",fetes:"Fêtes"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let PUB={},DONE={},tab="perso",shown=60,running=false,recState=null,curAudio=null;
+
+/* stockage local (IndexedDB) */
+let dbp=null;
+function idb(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{const r=indexedDB.open("studio-vincent",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
+async function put(h,val){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("v","readwrite");t.objectStore("v").put(val,h);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function del(h){const d=await idb();return new Promise(res=>{const t=d.transaction("v","readwrite");t.objectStore("v").delete(h);t.oncomplete=res})}
+async function get(h){const d=await idb();return new Promise(res=>{const r=d.transaction("v").objectStore("v").get(h);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}
+async function loadAll(){const d=await idb();return new Promise(res=>{const o={};const r=d.transaction("v").objectStore("v").openCursor();r.onsuccess=()=>{const c=r.result;if(c){o[c.key]={src:c.value.src};c.continue()}else res(o)};r.onerror=()=>res(o)})}
+
+/* clé */
+try{const k=localStorage.getItem("el_key")||sessionStorage.getItem("el_key");if(k){$("#key").value=k;$("#keep").checked=!!localStorage.getItem("el_key")}const v=localStorage.getItem("el_voice");if(v)$("#voice").innerHTML=`<option value="${esc(v)}">${esc(localStorage.getItem("el_voice_name")||"Ma voix")}</option>`}catch(e){}
+function saveKey(){const k=$("#key").value.trim();try{sessionStorage.setItem("el_key",k);if($("#keep").checked)localStorage.setItem("el_key",k);else localStorage.removeItem("el_key")}catch(e){}return k}
+$("#key").onchange=saveKey;$("#keep").onchange=saveKey;
+$("#voice").onchange=()=>{try{localStorage.setItem("el_voice",$("#voice").value);localStorage.setItem("el_voice_name",$("#voice").selectedOptions[0].textContent)}catch(e){}};
+
+async function elErr(r){let m="";try{const j=await r.json();m=(j.detail&&(j.detail.message||j.detail.status))||JSON.stringify(j.detail||j)}catch(e){}
+ if(r.status===401)return "Clé refusée par ElevenLabs : vérifie-la, et ses droits (Text to Speech, Voices).";
+ if(r.status===429)return "ElevenLabs demande de ralentir.";
+ if(/quota/i.test(m))return "Tu n'as plus de crédits ElevenLabs ce mois-ci.";
+ return "Erreur ElevenLabs ("+r.status+") : "+m}
+$("#lv").onclick=async()=>{const k=saveKey();if(!k){$("#tmsg").textContent="Colle d'abord ta clé.";return}
+ $("#tmsg").textContent="Chargement…";
+ try{const r=await fetch("https://api.elevenlabs.io/v1/voices",{headers:{"xi-api-key":k}});if(!r.ok){$("#tmsg").textContent=await elErr(r);return}
+  const j=await r.json();const vs=(j.voices||[]).sort((a,b)=>(b.category==="cloned")-(a.category==="cloned"));
+  $("#voice").innerHTML=vs.map(v=>`<option value="${esc(v.voice_id)}">${esc(v.name)}${v.category==="cloned"?" (ta voix clonée)":""}</option>`).join("");
+  $("#voice").onchange();$("#tmsg").textContent=vs.some(v=>v.category==="cloned")?"Ta voix clonée est sélectionnée.":"Je ne trouve pas de voix clonée : crée-la d'abord dans ElevenLabs (Instant Voice Clone)."}
+ catch(e){$("#tmsg").textContent="Impossible de joindre ElevenLabs depuis cette page ("+e.message+"). Dis-le à Claude : il te proposera une autre méthode."}};
+
+async function tts(text){const k=saveKey(),v=$("#voice").value;if(!k||!v)throw new Error("Choisis d'abord ta clé et ta voix.");
+ for(let a=0;a<4;a++){const r=await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(v)}?output_format=mp3_44100_64`,{method:"POST",headers:{"xi-api-key":k,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify({text,model_id:$("#model").value,voice_settings:{stability:.45,similarity_boost:.85,style:.15,use_speaker_boost:true}})});
+  if(r.ok)return await r.blob();
+  if(r.status===429||r.status>=500){await new Promise(z=>setTimeout(z,2000*(a+1)));continue}
+  throw new Error(await elErr(r))}
+ throw new Error("ElevenLabs ne répond pas, réessaie plus tard.")}
+function play(blob){try{if(curAudio)curAudio.pause();curAudio=new Audio(URL.createObjectURL(blob));curAudio.play().catch(()=>{})}catch(e){}}
+$("#test").onclick=async()=>{$("#tmsg").textContent="Je génère…";try{const b=await tts("Je t'aime.");play(b);$("#tmsg").textContent="Écoute : si ça te ressemble, lance tout !"}catch(e){$("#tmsg").textContent=e.message}};
+
+/* liste */
+function counts(){const n=PH.length,g=PH.filter(p=>DONE[p.h]||PUB[p.h]).length;$("#pb").style.width=(g/n*100)+"%";$("#pc").textContent=g+" / "+n;
+ const miss=PH.filter(p=>!DONE[p.h]&&!PUB[p.h]),ch=miss.reduce((s,p)=>s+p.t.length,0);
+ $("#sum").textContent=`${Object.keys(PUB).length} déjà dans l'appli · ${Object.keys(DONE).length} prêtes sur cet appareil · ${miss.length} restantes (${ch.toLocaleString("fr")} caractères, soit à peu près autant de crédits ElevenLabs).`}
+function tabsHTML(){$("#tabs").innerHTML=Object.keys(CAT).map(c=>{const ps=PH.filter(p=>p.c===c),g=ps.filter(p=>DONE[p.h]||PUB[p.h]).length;return `<button data-c="${c}" class="${c===tab?"on":""}">${CAT[c]} ${g}/${ps.length}</button>`}).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.c;shown=60;draw()})}
+function stat(p){if(DONE[p.h])return DONE[p.h].src==="mic"?`<span class="st r">Ta vraie voix</span>`:`<span class="st g">Générée</span>`;if(PUB[p.h])return `<span class="st o">Déjà dans l'appli</span>`;return `<span class="st">À faire</span>`}
+function draw(){tabsHTML();counts();
+ const q=$("#q").value.trim().toLowerCase();const ps=PH.filter(p=>p.c===tab&&(!q||p.t.toLowerCase().includes(q)));
+ $("#list").innerHTML=ps.slice(0,shown).map(p=>`<div class="ph" data-h="${p.h}"><div><span class="t">${esc(p.t)}</span><small>${esc(p.w)} · ${stat(p)}</small></div><div class="acts">${DONE[p.h]||PUB[p.h]?`<button data-a="play">Écouter</button>`:""}<button data-a="gen">${DONE[p.h]?"Refaire":"Générer"}</button><button data-a="mic">Micro</button>${DONE[p.h]?`<button data-a="del" aria-label="Supprimer">Suppr.</button>`:""}</div></div>`).join("")||`<p class="muted">Aucune phrase.</p>`;
+ $("#more").hidden=ps.length<=shown}
+$("#q").oninput=()=>{shown=60;draw()};$("#more").onclick=()=>{shown+=60;draw()};
+$("#list").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const h=b.closest(".ph").dataset.h,p=PH.find(x=>x.h===h);
+ const a=b.dataset.a;
+ if(a==="play"){const v=await get(h);if(v)play(v.blob);else{try{curAudio&&curAudio.pause();curAudio=new Audio("voice/"+PUB[h]);curAudio.play()}catch(x){}}}
+ if(a==="gen"){b.disabled=true;b.textContent="…";try{const blob=await tts(p.t);await put(h,{blob,src:"el",t:p.t});DONE[h]={src:"el"};play(blob)}catch(x){$("#log").textContent=x.message}draw()}
+ if(a==="del"){await del(h);delete DONE[h];draw()}
+ if(a==="mic")mic(b,p)};
+
+/* micro */
+async function mic(b,p){
+ if(recState){if(recState.b===b){recState.r.stop()}return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$("#log").textContent="Micro refusé ou indisponible : autorise le micro pour cette page.";return}
+ const type=["audio/webm;codecs=opus","audio/mp4","audio/ogg"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
+ const r=new MediaRecorder(stream,type?{mimeType:type}:{});const parts=[];
+ r.ondataavailable=e=>e.data.size&&parts.push(e.data);
+ r.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());recState=null;const blob=new Blob(parts,{type:r.mimeType||type||"audio/webm"});
+  if(blob.size<2000){$("#log").textContent="Enregistrement trop court, réessaie.";draw();return}
+  await put(p.h,{blob,src:"mic",t:p.t});DONE[p.h]={src:"mic"};play(blob);$("#log").textContent="Enregistré ! Réécoute, et clique de nouveau sur Micro pour refaire.";draw()};
+ r.start();recState={r,b};b.textContent="Stop";b.classList.add("rec");$("#log").textContent="Je t'écoute : lis la phrase, puis clique sur Stop."}
+
+/* tout générer */
+$("#all").onclick=async()=>{if(running)return;const k=saveKey();if(!k||!$("#voice").value){$("#log").textContent="Choisis d'abord ta clé et ta voix (étape 1).";return}
+ running=true;$("#all").disabled=true;$("#stop").disabled=false;
+ const todo=PH.filter(p=>!DONE[p.h]&&!PUB[p.h]);let n=0,err=null;
+ async function worker(){while(running&&todo.length){const p=todo.shift();try{const blob=await tts(p.t);await put(p.h,{blob,src:"el",t:p.t});DONE[p.h]={src:"el"};n++;$("#log").textContent=`Génération… ${n} faites, ${todo.length} restantes. Tu peux laisser la page ouverte.`;counts()}catch(e){err=e.message;running=false}}}
+ await Promise.all([worker(),worker()]);
+ running=false;$("#all").disabled=false;$("#stop").disabled=true;$("#log").textContent=err?("Arrêté : "+err):(todo.length?"En pause.":"Terminé ! Clique sur « Télécharger le fichier » et envoie-le à Claude.");draw()};
+$("#stop").onclick=()=>{running=false};
+
+/* zip */
+$("#zip").onclick=async()=>{const hs=Object.keys(DONE);if(!hs.length){$("#log").textContent="Rien à télécharger pour l'instant.";return}
+ if(!window.JSZip){$("#log").textContent="Le module zip n'a pas chargé : vérifie ta connexion et recharge la page.";return}
+ $("#log").textContent="Je prépare le fichier…";const z=new JSZip(),meta=[];
+ for(const h of hs){const v=await get(h);if(!v)continue;const ext=/mp4|m4a|aac/.test(v.blob.type)?"m4a":/ogg/.test(v.blob.type)?"ogg":/webm/.test(v.blob.type)?"webm":"mp3";z.file(h+"."+ext,v.blob);meta.push({h,ext,src:v.src,t:v.t})}
+ z.file("phrases.json",JSON.stringify(meta,null,1));
+ const out=await z.generateAsync({type:"blob"});const a=document.createElement("a");a.href=URL.createObjectURL(out);a.download="voix-vincent-"+new Date().toISOString().slice(0,10)+".zip";document.body.appendChild(a);a.click();a.remove();
+ $("#log").textContent=`Fichier prêt (${meta.length} phrases, ${(out.size/1048576).toFixed(1)} Mo). Envoie-le à Claude dans la conversation.`};
+
+$("#wipe").onclick=async()=>{const d=await idb();d.transaction("v","readwrite").objectStore("v").clear();DONE={};draw()};
+
+(async()=>{try{DONE=await loadAll()}catch(e){}
+ try{const r=await fetch("voice/index.json",{cache:"no-cache"});if(r.ok)PUB=await r.json()}catch(e){}
+ draw()})();
+}
+</script>
+</body>
+</html>

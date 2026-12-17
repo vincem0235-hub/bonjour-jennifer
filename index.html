@@ -115,6 +115,7 @@ header{padding-top:env(safe-area-inset-top)}header .wrap{display:flex;align-item
 .mc.up::after{content:""}
 .mc.ok{background:var(--okbg);border-color:var(--ok)}
 .tbox{border-color:var(--rose);border-width:3px}
+.vv{background:var(--rose);color:#fff;min-height:36px;padding:6px 12px;font-size:14px;border-radius:999px}.vv.on{outline:3px solid var(--yel)}
 .ev{border-color:var(--blue)}.ev.love{border-color:var(--rose)}
 </style>
 <main id="app"><div class="wrap sec"><p>Cargando…</p></div></main>
@@ -939,7 +940,14 @@ async function say(text,lang,rate){
  if(tts){try{await tts.speak(text,{language:lang==="fr"?"fr-FR":"es",rate});return}catch(e){if(e&&e.code==="viewer_stopped")throw e}}
  if(synthOK){try{await new Promise(res=>{const u=new SpeechSynthesisUtterance(text);u.lang=lang==="fr"?"fr-FR":"es-US";const vv=pickVoice(lang==="fr"?"fr":"es");if(vv)u.voice=vv;u.rate=rate*.92;let k=setTimeout(res,2500+text.length*120);u.onend=()=>{clearTimeout(k);res()};u.onerror=()=>{clearTimeout(k);res()};speechSynthesis.speak(u)});return}catch(e){}}
  await wait(1400+text.length*55)}
-function hush(){try{tts&&tts.stop()}catch(e){}try{synthOK&&speechSynthesis.cancel()}catch(e){}}
+function hush(){try{tts&&tts.stop()}catch(e){}try{synthOK&&speechSynthesis.cancel()}catch(e){}try{if(vAudio){vAudio.pause();vAudio=null}}catch(e){}}
+/* Voz de Vincent: archivos voice/<hash>.mp3 listados en voice/index.json */
+let VOICE={},vAudio=null;
+function vh(t){t=String(t).trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+const hasV=t=>!!(t&&VOICE[vh(t)]);
+function playV(t){return new Promise(res=>{try{hush();const a=new Audio("voice/"+VOICE[vh(t)]);vAudio=a;a.onended=()=>res();a.onerror=()=>res();const p=a.play();if(p&&p.catch)p.catch(()=>res())}catch(e){res()}})}
+const vBtn=t=>hasV(t)?`<button class="vv" data-v="${esc(t)}">Voz de Vincent</button>`:"";
+function bindV(root){(root||document).querySelectorAll("[data-v]").forEach(b=>b.onclick=e=>{e.stopPropagation();playV(b.dataset.v)})}
 let onHeard=null;
 const micReady=()=>!!dict&&!S.noMic;
 
@@ -964,7 +972,7 @@ function runEx(ex,host,opt,done){
  let typed=false,few=false;
  if(t==="m"&&ex.w&&(mode==="hard"||(mode==="normal"&&S.diff>=.65)))typed=true;
  if(t==="m"&&mode==="normal"&&S.diff<.3&&ex.o.length>2)few=true;
- const audioBtn=ex.say?`<div class="row" style="margin:0 0 14px"><button class="play" data-a>Escuchar</button><button class="btn2" data-slow>Más lento</button></div>`:"";
+ const audioBtn=ex.say?`<div class="row" style="margin:0 0 14px"><button class="play" data-a>Escuchar</button><button class="btn2" data-slow>Más lento</button>${vBtn(ex.say)}</div>`:"";
  let body="",answered=false;
  if(t==="m"&&!typed){
   let o=ex.o.map((s,i)=>({s,ok:i===0,i}));
@@ -982,13 +990,14 @@ function runEx(ex,host,opt,done){
   ex._j=ex.parts?"":" ";
   body=`<div class="q">${ex.parts?"Une las sílabas":"Ordena las palabras"}: « ${esc(ex.tr)} »</div><div class="tiles ans" data-ans></div><div class="tiles" data-pool>${shuf(parts.map((p,i)=>({p,i}))).map(x=>`<button class="tile">${esc(x.p)}</button>`).join("")}</div><div class="row"><button class="btn" data-chk>Comprobar</button><button class="btn2" data-clr>Borrar</button></div>`;
  }else if(t==="s"){
-  body=`<div class="q">Dilo en voz alta:</div><div class="note mic"><div style="font-size:24px;font-weight:800">${esc(ex.say)}</div><div class="muted">${esc(ex.tr)}</div></div><div class="row"><button class="play" data-a>Escuchar el modelo</button><button class="rec" data-rec>Hablar</button><button class="btn2" data-skip>Ahora no puedo hablar</button></div><p class="muted" style="font-size:14px;margin:12px 0 4px">Lo que escuché:</p><div class="heard" data-heard></div><div class="row"><button class="btn" data-chk>Comprobar</button></div>`;
+  body=`<div class="q">Dilo en voz alta:</div><div class="note mic"><div style="font-size:24px;font-weight:800">${esc(ex.say)}</div><div class="muted">${esc(ex.tr)}</div></div><div class="row"><button class="play" data-a>Escuchar el modelo</button>${vBtn(ex.say)}<button class="rec" data-rec>Hablar</button><button class="btn2" data-skip>Ahora no puedo hablar</button></div><p class="muted" style="font-size:14px;margin:12px 0 4px">Lo que escuché:</p><div class="heard" data-heard></div><div class="row"><button class="btn" data-chk>Comprobar</button></div>`;
  }
  host.innerHTML=`${opt.head||""}<div class="ex">${body}<div data-fb></div></div>`;
  const fb=host.querySelector("[data-fb]");
  const inp=host.querySelector(".inp");
  if(inp)setTimeout(()=>inp.focus(),50);
  const playA=slow=>{hush();say(ex.say,"fr",slow?.7:undefined).catch(()=>{})};
+ bindV(host);
  if(ex.say&&t!=="s")setTimeout(()=>playA(false),300);
  host.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>playA(false));
  host.querySelectorAll("[data-slow]").forEach(b=>b.onclick=()=>playA(true));
@@ -1064,8 +1073,8 @@ function gift(){
    <p>Cada lección termina con un mensajito mío. Mon cœur, babe, mi amor: te amo en los tres idiomas.</p>
    <p class="sig">— Vincent</p>
   </div>
-  <div class="row" style="justify-content:center"><button class="btn" id="gs">Empezar a aprender francés</button><button class="btn2" id="gl">Escuchar en francés</button></div>`;
-  $("#gl").onclick=()=>{hush();say("Joyeux anniversaire à ma copine que j'aime énormément.","fr").catch(()=>{})};
+  <div class="row" style="justify-content:center"><button class="btn" id="gs">Empezar a aprender francés</button><button class="btn2" id="gl">Escuchar en francés</button>${vBtn(GIFT_FR)}</div>`;
+  $("#gl").onclick=()=>{hush();say(GIFT_FR,"fr").catch(()=>{})};bindV($("#gift"));
   $("#gs").onclick=()=>{hush();g.hidden=true;S.opened=true;save();home()};
   $("#gs").focus();
  }
@@ -1089,9 +1098,11 @@ function pickNote(){
  if(!free.length){S.seen=S.seen.filter(k=>!pool.includes(k));free=pool.filter(k=>k!==S.lastNote)}
  const k=free[Math.floor(Math.random()*free.length)];S.seen.push(k);S.lastNote=k;
  const [a,b]=k.split("-");return Object.assign({st:+a},NOTES[+a][+b])}
+const GIFT_FR="Joyeux anniversaire à ma copine que j'aime énormément.";
+const BDAY_MSG={t:"Joyeux anniversaire, ma chérie ! Aujourd'hui, c'est ta journée. Je t'aime énormément.",es:"¡Feliz cumpleaños, mi querida! Hoy es tu día. Te amo muchísimo."};
 function noteHTML(n){
  const tr=!n.es?"":n.st>=3?`<button class="btn2" data-tr>Ver traducción</button><p class="muted" data-trx hidden>${esc(n.es)}</p>`:`<p class="muted" style="margin:4px 0 8px">${esc(n.es)}</p>`;
- return `<div class="vin"><b>Un mensajito de Vincent</b><p class="nt">${esc(n.t)}</p>${tr}${n.st>=2?`<button class="play" data-say="${esc(n.t)}">Escuchar</button>`:""}</div>`}
+ return `<div class="vin"><b>Un mensajito de Vincent</b><p class="nt">${esc(n.t)}</p>${tr}${n.st>=2?`<button class="play" data-say="${esc(n.t)}">Escuchar</button>`:""}${vBtn(n.t)}</div>`}
 function convHTML(L){
  if(!L.conv)return "";
  return `<section class="wrap sec"><h2>Para hablar con Vincent</h2><p class="muted">Esta noche, hazle estas preguntas en francés. Él te responde en francés, ¡y tú sigues la conversación!</p>
@@ -1099,6 +1110,8 @@ function convHTML(L){
 function bindNote(){
  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>{hush();say(b.dataset.say,"fr").catch(()=>{})});
  app.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});
+ app.querySelectorAll("[data-say]").forEach(b=>{const n=b.nextElementSibling;if(hasV(b.dataset.say)&&!(n&&n.classList.contains("vv")))b.insertAdjacentHTML("afterend",vBtn(b.dataset.say))});
+ bindV(app);
 }
 const bindConv=()=>{};
 function back(){return `<button class="btn2" id="bk" style="margin-bottom:14px">← Volver</button>`}
@@ -1112,7 +1125,7 @@ function lettersView(){
 function openLetter(i){
  hush();window.scrollTo(0,0);theme("love");const x=LETTERS[i];
  if(!S.letters.includes(i)){S.letters.push(i);save()}
- app.innerHTML=`<section class="band"><div class="wrap">${back().replace("Volver","Todas las cartas")}<div class="letter"><h2>${esc(x.ti)}</h2><p class="lt-t">${esc(x.t)}</p>${x.es?`<div class="row"><button class="play" data-say="${esc(x.t)}">Escuchar en francés</button><button class="btn2" data-tr>Ver traducción</button><p class="lt-t muted" data-trx hidden style="flex-basis:100%">${esc(x.es)}</p></div>`:""}</div></div></section>`;
+ app.innerHTML=`<section class="band"><div class="wrap">${back().replace("Volver","Todas las cartas")}<div class="letter"><h2>${esc(x.ti)}</h2><p class="lt-t">${esc(x.t)}</p>${x.es?"":vBtn(x.t)}${x.es?`<div class="row"><button class="play" data-say="${esc(x.t)}">Escuchar en francés</button><button class="btn2" data-tr>Ver traducción</button><p class="lt-t muted" data-trx hidden style="flex-basis:100%">${esc(x.es)}</p></div>`:""}</div></div></section>`;
  $("#bk").onclick=lettersView;bindNote();
 }
 
@@ -1229,14 +1242,14 @@ function todayCards(){
 function celebrate(){
  const t=today0(),k=dayStr(t);if(S.pops&&S.pops[k])return;
  let ti="",msg=null;
- if(t.getMonth()===0&&t.getDate()===26){ti="¡Feliz cumpleaños, mi amor!";msg={t:"Joyeux anniversaire, ma chérie ! Aujourd'hui, c'est ta journée. Je t'aime énormément.",es:"¡Feliz cumpleaños, mi querida! Hoy es tu día. Te amo muchísimo."}}
+ if(t.getMonth()===0&&t.getDate()===26){ti="¡Feliz cumpleaños, mi amor!";msg=BDAY_MSG}
  else if(t.getDate()===14&&monthsTogether(t)>0){const m=monthlyMsg(monthsTogether(t));ti=m.ti;msg=m}
  if(!msg)return;
  S.pops=S.pops||{};S.pops[k]=1;save();
  const g=$("#gift");g.hidden=false;
  g.querySelector(".hearts").innerHTML=Array.from({length:18},(_,i)=>`<span style="left:${(i*37)%100}%;animation-duration:${6+(i%5)}s;animation-delay:${(i*0.7)%6}s;font-size:${18+(i%4)*8}px">♥</span>`).join("");
- $("#gc").innerHTML=`<h1>${esc(ti)}</h1><div class="gmsg"><div class="frm">${esc(msg.t)}</div><p class="muted" style="margin:6px 0 0">${esc(msg.es)}</p><p class="sig">— Vincent</p></div><div class="row" style="justify-content:center"><button class="btn" id="gs">Continuar</button><button class="btn2" id="gl">Escuchar en francés</button></div>`;
- $("#gl").onclick=()=>{hush();say(msg.t,"fr").catch(()=>{})};
+ $("#gc").innerHTML=`<h1>${esc(ti)}</h1><div class="gmsg"><div class="frm">${esc(msg.t)}</div><p class="muted" style="margin:6px 0 0">${esc(msg.es)}</p><p class="sig">— Vincent</p></div><div class="row" style="justify-content:center"><button class="btn" id="gs">Continuar</button><button class="btn2" id="gl">Escuchar en francés</button>${vBtn(msg.t)}</div>`;
+ $("#gl").onclick=()=>{hush();say(msg.t,"fr").catch(()=>{})};bindV($("#gift"));
  $("#gs").onclick=()=>{hush();g.hidden=true};
 }
 
@@ -1420,16 +1433,18 @@ function sceneHTML(sc){
 function video(L,host,onEnd){
  let i=-1,playing=false;
  host.innerHTML=`<div class="stage" id="stage"><div><div class="pic">🎬</div><h2 style="color:var(--yel)">${esc(L.ti)}</h2><button class="start" id="vs">Ver el video</button><p style="font-size:14px;color:#e6e4f2">Voz en francés · explicaciones en español</p></div></div>
-  <div class="vctl"><button class="btn2" id="vp" aria-label="Anterior">◀</button><button class="btn" id="vt">Reproducir</button><button class="btn2" id="vn" aria-label="Siguiente">▶</button><div class="bar"><i id="vb" style="width:0"></i></div><span class="muted" id="vc">0/${L.v.length}</span></div>
+  <div class="vctl"><button class="btn2" id="vp" aria-label="Anterior">◀</button><button class="btn" id="vt">Reproducir</button><button class="btn2" id="vn" aria-label="Siguiente">▶</button>${L.v.some(v=>hasV(v.fr))?`<button class="vv" id="vvt">Voz de Vincent: no</button>`:""}<div class="bar"><i id="vb" style="width:0"></i></div><span class="muted" id="vc">0/${L.v.length}</span></div>
   <div class="yt">${L.yt.map(q=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">YouTube: ${esc(q)}</a>`).join("")}</div>
   <div class="row"><button class="btn" id="vdone">Entendí, a los ejercicios</button></div>`;
  const stage=host.querySelector("#stage"),vt=host.querySelector("#vt");
+ let useV=false;const sayFr=t=>useV&&hasV(t)?playV(t):say(t,"fr");
+ const vvt=host.querySelector("#vvt");if(vvt)vvt.onclick=()=>{useV=!useV;vvt.textContent="Voz de Vincent: "+(useV?"sí":"no");vvt.classList.toggle("on",useV)};
  function show(k){i=k;stage.innerHTML=sceneHTML(L.v[k]);
   stage.querySelectorAll(".sy b").forEach((b,j)=>b.style.animationDelay=(j*.35)+"s");
   host.querySelector("#vb").style.width=((k+1)/L.v.length*100)+"%";host.querySelector("#vc").textContent=(k+1)+"/"+L.v.length}
  async function play(from){const tok=++vidTok;playing=true;vt.textContent="Pausa";
   for(let k=from;k<L.v.length;k++){if(tok!==vidTok)return;show(k);const sc=L.v[k];
-   try{await say(sc.fr,"fr");if(tok!==vidTok)return;await wait(400);if(tok!==vidTok)return;await say(sc.es,"es");if(tok!==vidTok)return;await wait(300);if(tok!==vidTok)return;await say(sc.fr,"fr")}catch(e){stop();return}
+   try{await sayFr(sc.fr);if(tok!==vidTok)return;await wait(400);if(tok!==vidTok)return;await say(sc.es,"es");if(tok!==vidTok)return;await wait(300);if(tok!==vidTok)return;await sayFr(sc.fr)}catch(e){stop();return}
    if(tok!==vidTok)return;await wait(700)}
   if(tok===vidTok){playing=false;vt.textContent="Ver otra vez";i=L.v.length;host.querySelector("#vdone").focus()}}
  function stop(){vidTok++;hush();playing=false;vt.textContent="Reproducir"}
@@ -1542,17 +1557,20 @@ function settings(){
   <b>Velocidad de la voz</b>${seg("slow",[["false","Normal"],["true","Más lenta"]])}
   <b>Ejercicios con micrófono</b>${seg("noMic",[["false","Activados"],["true","Desactivados"]])}
   <p class="muted" style="font-size:14px">${dict?"El micrófono está disponible en esta ventana.":"El micrófono no está disponible en esta ventana: los ejercicios orales se vuelven dictados."}</p>
+  ${Object.keys(VOICE).length?`<b>Voz de Vincent</b><p class="muted" style="font-size:14px;margin:4px 0 8px">${Object.keys(VOICE).length} frases grabadas. Descárgalas para escucharlas sin internet.</p><div class="row" style="margin:0 0 14px"><button class="btn2" id="vdl">Descargar la voz de Vincent</button></div>`:""}
   <div class="row"><button class="btn2" id="rg">Ver mi regalo otra vez</button><button class="btn" id="cl">Cerrar</button></div></div>`;
  document.body.appendChild(m);
  m.onclick=e=>{const b=e.target.closest("[data-k]");if(b){S[b.dataset.k]=b.dataset.v==="true";save();m.remove();settings()}else if(e.target===m)m.remove()};
  m.querySelector("#cl").onclick=()=>m.remove();
  m.querySelector("#rg").onclick=()=>{m.remove();gift()};
+ const vdl=m.querySelector("#vdl");if(vdl)vdl.onclick=async()=>{vdl.disabled=true;const f=[...new Set(Object.values(VOICE))];let n=0;for(const x of f){try{await fetch("voice/"+x)}catch(e){}n++;vdl.textContent=`Descargando… ${n}/${f.length}`}vdl.textContent="¡Listo! Funciona sin internet"};
 }
 $("#home").onclick=home;$("#gear").onclick=settings;$("#giftb").onclick=gift;$("#trb").onclick=()=>translateView();
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$(".modal");if(m)m.remove()}});
 
 /* ---------- ARRANQUE ---------- */
 home();if(!S.opened)gift();else celebrate();
+try{fetch("voice/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==="object"){VOICE=j;if(Object.keys(VOICE).length&&!document.querySelector(".ex")&&!document.querySelector(".stage")&&$("#gift").hidden)home()}}).catch(()=>{})}catch(e){}
 (()=>{
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(R){let rec=null,cP=()=>{},cF=()=>{},cS=()=>{};
