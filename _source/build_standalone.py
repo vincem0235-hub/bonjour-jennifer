@@ -1,4 +1,4 @@
-"""Construit la version autonome (sans Claude) de l'appli de Jennifer à partir de bonjour-jennifer.html.
+"""Construit la version autonome (sans Claude) de l'appli de Jeniffer à partir de bonjour-jennifer.html.
 Usage : python3 build_standalone.py  ->  jen-app/index.html, manifest.webmanifest, sw.js, icônes."""
 import re, os, json, time
 
@@ -14,12 +14,12 @@ def rep(old, new, count=1):
 
 # 1. En-tête : pas de description Claude, métadonnées d'appli installable
 s = re.sub(r'<meta name="claude:search" content="[^"]*">\n', "", s)
-rep('<title>Bonjour, Jennifer</title>',
-    '<title>Bonjour, Jennifer</title>\n'
+rep('<title>Jeniffer y el francés</title>',
+    '<title>Jeniffer y el francés</title>\n'
     '<meta name="theme-color" content="#1f3c99">\n'
     '<meta name="apple-mobile-web-app-capable" content="yes">\n'
     '<meta name="mobile-web-app-capable" content="yes">\n'
-    '<meta name="apple-mobile-web-app-title" content="Bonjour Jen">\n'
+    '<meta name="apple-mobile-web-app-title" content="Jen y el francés">\n'
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
     '<link rel="icon" href="icon-192.png">\n'
@@ -69,7 +69,7 @@ left = [m.start() for m in re.finditer("claude", s, re.I)]
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(s)
 
 # 5. Manifeste et service worker (hors ligne, mises à jour récupérées dès qu'il y a internet)
-json.dump({"name": "Bonjour, Jennifer", "short_name": "Bonjour Jen", "lang": "es",
+json.dump({"name": "Jeniffer y el francés", "short_name": "Jen y el francés", "lang": "es",
            "start_url": "./", "scope": "./", "display": "standalone",
            "background_color": "#1f3c99", "theme_color": "#1f3c99",
            "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},

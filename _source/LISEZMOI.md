@@ -1,4 +1,4 @@
-# Sources de « Bonjour, Jennifer »
+# Sources de « Jeniffer y el francés »
 
 - `bonjour-jennifer.html` : la source de l'appli (aussi publiée sur Claude).
 - `build_standalone.py` : fabrique la version autonome (index.html, studio.html, manifest, sw.js) à partir de la source.

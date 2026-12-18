@@ -20,11 +20,11 @@ function examView(L){
   ${t?resultHTML(L,t):`<p class="muted">Cuando termines las 4 pruebas, verás tu nota final${exState(L).co?"":" y, si apruebas, tu diploma"}.</p>`}
   <div class="note" style="margin-top:18px"><b>Ojo:</b> este examen es una práctica muy fiel, pero no es el diploma oficial. El DELF oficial se hace en un centro de examen (por ejemplo, la Alliance Française), y es el que piden la prefectura y las administraciones.</div></section>`;
  bindBack();app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>({co:exComp,ce:exComp,pe:exPE,po:exPO})[b.dataset.p](L,b.dataset.p));
- const dp=$("#dipl");if(dp)dp.onclick=()=>{hush();say(`Félicitations, Jennifer ! Tu as réussi le ${X.ti}.`,"fr").catch(()=>{})};
+ const dp=$("#dipl");if(dp)dp.onclick=()=>{hush();say(`Félicitations, Jeniffer ! Tu as réussi le ${X.ti}.`,"fr").catch(()=>{})};
 }
 function resultHTML(L,t){const X=EXAMS[L],e=exState(L);
  if(!t.pass)return `<div class="card" style="border-color:var(--red)"><h2>Resultado: ${t.tot}/100 · todavía no aprobado</h2><p>${t.tot<50?"Te faltan "+r5(50-t.tot)+" puntos para llegar a 50.":"Tienes más de 50, pero una prueba tiene menos de 5/25: en el examen oficial eso es eliminatorio."} Repite las pruebas más difíciles: ¡la próxima vez será la buena!</p></div>`;
- return `<div class="dipl"><div class="dh">Diploma de práctica</div><h2>${X.ti}</h2><p class="dn">Jennifer</p><p>aprobó el examen de nivel ${L} con <b>${t.tot}/100</b></p><p class="muted" style="font-size:14px">${["co","ce","pe","po"].map(p=>PARTN[p]+" "+e[p].s+"/25").join(" · ")}</p><p style="margin:14px 0 4px">${new Date().toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})}</p><p class="sg">Félicitations, mon amour ! — Vincent</p><button class="play" id="dipl">Escuchar</button></div>
+ return `<div class="dipl"><div class="dh">Diploma de práctica</div><h2>${X.ti}</h2><p class="dn">Jeniffer</p><p>aprobó el examen de nivel ${L} con <b>${t.tot}/100</b></p><p class="muted" style="font-size:14px">${["co","ce","pe","po"].map(p=>PARTN[p]+" "+e[p].s+"/25").join(" · ")}</p><p style="margin:14px 0 4px">${new Date().toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})}</p><p class="sg">Félicitations, mon amour ! — Vincent</p><button class="play" id="dipl">Escuchar</button></div>
   <p class="muted" style="margin-top:10px">${esc(X.gov)} ${L!=="B2"?"Cuando te sientas lista, puedes inscribirte al DELF "+L+" oficial.":""}</p>`}
 
 /* Comprensión oral y escrita: preguntas de opción múltiple */
