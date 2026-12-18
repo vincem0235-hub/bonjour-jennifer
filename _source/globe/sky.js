@@ -4,7 +4,7 @@
 window.makeSky=function(){
  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const host=document.createElement("div");host.className="sky";host.style.cssText="position:absolute;inset:0;overflow:hidden;pointer-events:none";
- const c=document.createElement("canvas");c.style.cssText="position:absolute;inset:0";host.appendChild(c);
+ const c=document.createElement("canvas");c.style.cssText="position:absolute;inset:0";host.appendChild(c);const lab=document.createElement("div");lab.textContent="El cielo de Guichen ahora";lab.style.cssText="position:absolute;left:18px;bottom:12px;z-index:2;color:#fff;font:700 12px/1 system-ui,sans-serif;opacity:.8;text-shadow:0 1px 4px rgba(0,0,0,.6)";host.appendChild(lab);
  const ctx=c.getContext("2d");let W=0,H=0,DP=1;
  const R2D=180/Math.PI,D2R=Math.PI/180,clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -20,7 +20,7 @@ window.makeSky=function(){
  /* ---- où est le téléphone ? (d'après son fuseau horaire, sans demander la position) ---- */
  const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return""}})();
  const PLACES={"Europe/Paris":[47.97,-1.79],"America/Guayaquil":[-3.99,-79.2],"America/New_York":[42.36,-71.06],"Europe/Madrid":[40.42,-3.7],"Europe/London":[51.5,-.13],"America/Bogota":[4.71,-74.07],"America/Lima":[-12.05,-77.04]};
- const LOC=PLACES[TZ]||[TZ.startsWith("America/")?15:45,-new Date().getTimezoneOffset()/4];
+ const LOC=PLACES["Europe/Paris"]; /* toujours le ciel de Guichen, chez Vincent */
  const now=()=>window.__SKYT?new Date(window.__SKYT):new Date();
 
  /* ---- soleil et lune ---- */
