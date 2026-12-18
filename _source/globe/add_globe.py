@@ -5,7 +5,7 @@ D="/home/claude/mapwork/"
 d3=open(D+"node_modules/d3-array/dist/d3-array.min.js").read()+"\n"+open(D+"node_modules/d3-geo/dist/d3-geo.min.js").read()
 geo=open(D+"geo.json").read()
 geo=__import__("json").dumps({k:v for k,v in __import__("json").loads(geo).items() if k in("land","fr","ec","G","LJ")}).replace("<","\\u003c")
-block="<!--GLOBE-->\n<script>"+d3+"</script>\n<script>window.GEOD="+geo+";</script>\n<script>"+open(D+"globe.js").read()+"</script>\n<!--/GLOBE-->\n"
+block="<!--GLOBE-->\n<script>"+d3+"</script>\n<script>window.GEOD="+geo+";</script>\n<script>"+open(D+"globe.js").read()+"</script>\n<script>"+open(D+"sky.js").read()+"</script>\n<!--/GLOBE-->\n"
 s=open(SRC,encoding="utf-8").read()
 if "<!--GLOBE-->" in s: s=re.sub(r"<!--GLOBE-->.*?<!--/GLOBE-->\n",lambda m:block,s,flags=re.S)
 else:

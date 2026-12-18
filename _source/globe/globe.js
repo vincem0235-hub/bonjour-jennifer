@@ -76,7 +76,7 @@ window.makeGlobe=function(GEO,opts){
  function draw(t){
   const rot=[-(-42+30*Math.sin(t*.1)),-(14+5*Math.sin(t*.07)),0];proj.rotate(rot);
   ctx.clearRect(0,0,W,H);
-  stars.forEach(s=>{ctx.globalAlpha=.3+.35*Math.sin(t*1.4+s[3]);ctx.fillStyle="#fff";ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2])});ctx.globalAlpha=1;
+  if(!opts.noStars){stars.forEach(s=>{ctx.globalAlpha=.3+.35*Math.sin(t*1.4+s[3]);ctx.fillStyle="#fff";ctx.fillRect(s[0]*W,s[1]*H,s[2],s[2])});ctx.globalAlpha=1}
   ctx.strokeStyle="rgba(255,255,255,.07)";sats.forEach(s=>{ctx.beginPath();ctx.ellipse(cx,cy,R*1.3,Math.abs(R*1.3*Math.sin(s.inc)*.35)+1,0,0,7);ctx.stroke()});
   sats.forEach(s=>sat(t,s,false));
   let g=ctx.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.22);g.addColorStop(0,"rgba(110,170,255,.5)");g.addColorStop(1,"rgba(110,170,255,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.22,0,7);ctx.fill();
