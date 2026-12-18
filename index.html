@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jennifer y el francés</title>
+<title>Bonjour, Jennifer</title>
 <meta name="theme-color" content="#1f3c99">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Jen y el francés">
+<meta name="apple-mobile-web-app-title" content="Bonjour Jen">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -45,7 +45,7 @@ header{padding-top:env(safe-area-inset-top)}header .wrap{display:flex;align-item
 .hbs{display:flex;gap:8px}
 </style>
 <header><div class="wrap">
-  <button class="logo" id="home">Jennifer y el <b>francés</b></button>
+  <button class="logo" id="home">Bon<b>jour</b>, Jen</button>
   <div class="chips" id="chips"></div>
   <div class="hbs"><button class="hb" id="trb">Traducir</button><button class="hb gift" id="giftb">Mi regalo</button><button class="hb" id="gear">Ajustes</button></div>
 </div></header>
@@ -1842,7 +1842,7 @@ function translateView(pre){
  function drawReq(){
   const r=S.reqs||[],h=$("#rq");if(!h)return;
   if(!r.length){h.innerHTML="";return}
-  const msg="Hola mi amor, ¿me ayudas a decir esto en francés? (desde Jennifer y el francés)\n"+r.map((x,i)=>(i+1)+". "+x).join("\n");
+  const msg="Hola mi amor, ¿me ayudas a decir esto en francés? (desde Bonjour, Jennifer)\n"+r.map((x,i)=>(i+1)+". "+x).join("\n");
   h.innerHTML=`<div class="card tbox"><h2 style="margin:0 0 6px">Frases para pedirle a Vincent (${r.length})</h2><p class="muted">Envíale la lista: él la agrega y tus frases aparecen en tu app, con explicación, otras maneras de decirlas y mini-lección.</p>
    <ol>${r.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
    <div class="row"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn2" id="rqc">Copiar la lista</button><button class="btn2" id="rqx">Ya la envié, vaciar</button></div></div>`;
