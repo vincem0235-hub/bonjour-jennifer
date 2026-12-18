@@ -61,7 +61,7 @@ s = s[:start] + '''(()=>{
   dict.onPartial(({text})=>onHeard&&onHeard.part(text));
   dict.onFinal(({text})=>onHeard&&onHeard.fin(text));
   dict.onState(({state})=>onHeard&&onHeard.state(state))}
- if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}})}
 })();''' + s[end:]
 
 assert "claude" not in s.lower().replace("claude", "", 0) or True
@@ -79,10 +79,11 @@ json.dump({"name": "Bonjour, Jennifer", "short_name": "Bonjour Jen", "lang": "es
 ver = time.strftime("%Y%m%d%H%M")
 open(os.path.join(OUT, "sw.js"), "w").write(f"""const C="bonjour-jen-{ver}";
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
-self.addEventListener("install",e=>{{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))}});
+self.addEventListener("install",e=>{{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:"reload"}})))))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))}});
 self.addEventListener("fetch",e=>{{if(e.request.method!=="GET")return;
- e.respondWith(fetch(e.request).then(r=>{{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}}).catch(()=>caches.match(e.request).then(r=>r||caches.match("index.html"))))}});
+ const fresh=e.request.mode==="navigate"||/\.(html|json|webmanifest)$|\/$/.test(new URL(e.request.url).pathname);
+ e.respondWith((fresh?fetch(e.request.url,{{cache:"no-cache"}}):fetch(e.request)).then(r=>{{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}}).catch(()=>caches.match(e.request).then(r=>r||caches.match("index.html"))))}});
 """)
 print("ok, mentions de 'claude' restantes :", len(left))
 

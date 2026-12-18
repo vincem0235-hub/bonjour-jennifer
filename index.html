@@ -2467,7 +2467,7 @@ try{fetch("voice/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(
   dict.onPartial(({text})=>onHeard&&onHeard.part(text));
   dict.onFinal(({text})=>onHeard&&onHeard.fin(text));
   dict.onState(({state})=>onHeard&&onHeard.state(state))}
- if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{});let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}})}
 })();
 }
 </script>
