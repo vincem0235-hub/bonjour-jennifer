@@ -13,6 +13,7 @@ window.__PH=()=>{const out=[],seen=new Set();const add=(t,c,w)=>{t=String(t||"")
  BDAYS.forEach(b=>add(b[0],"perso","Su cumpleaños (otras versiones)"));
  Object.values(SPECIAL).forEach(x=>add(x.t,"perso",x.ti));
  DAILY.forEach(d=>add(d[0],"jour","Mensajito del día"));
+ Object.entries(PRE).forEach(([l,x])=>{x.co.docs.forEach(d=>add(d.say,"examen","Pre-examen "+l+" · "+d.ti));add(x.pe.model,"examen","Pre-examen "+l+" · modelo escrito");add(x.po.model,"examen","Pre-examen "+l+" · modelo oral")});
  Object.entries(EXAMS).forEach(([l,x])=>x.co.docs.forEach(d=>add(d.say,"examen","Examen "+l+" · "+d.ti)));
  NOTES.forEach((st,i)=>st.forEach(n=>add(n.t,"notes","Mensajito (etapa "+(i+1)+")")));
  LS.forEach(L=>(L.conv||[]).forEach(c=>{add(c.r,"conv","Respuesta · "+L.ti);add(c.fr,"conv","Pregunta · "+L.ti)}));
